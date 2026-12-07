@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* Palette sampled from the supplied logo. Sections use these tokens, not raw hex. */
+@theme {
+  --color-brand-teal: #056c8b;
+  --color-brand-red: #c82e34;
+  --color-brand-red-dark: #a8232a;
+  --color-teal-950: #062f3d;
+  --color-teal-900: #04485e;
+  --color-teal-100: #dceef1;
+  --color-teal-50: #f0f8f8;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f0f8f8;
+  --color-band: #04485e;
+  --color-ink: #12303a;
+  --color-muted: #4a6670;
+  --color-line: #cfe3e7;
+  --color-success: #1e7b4f;
+  --color-error: #b3261e;
+  --shadow-soft: 0 10px 40px -12px rgba(6, 47, 61, 0.25);
+  --shadow-lift: 0 18px 48px -12px rgba(6, 47, 61, 0.32);
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@theme inline {
+  --font-sans: var(--font-body), system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-surface text-ink font-sans antialiased; font-size: 1rem; line-height: 1.6; }
+  h1, h2, h3, h4 { @apply font-bold text-balance; line-height: 1.15; letter-spacing: -0.025em; }
+  h1 { font-size: clamp(1.75rem, 1.8vw + 1.2rem, 2.75rem); }
+  h2 { font-size: clamp(1.5rem, 1.4vw + 1.1rem, 2.25rem); }
+  h3 { font-size: 1.1875rem; line-height: 1.2; }
+  p { text-wrap: pretty; }
+  section[id], div[id="trust-bar"] { scroll-margin-top: 4.5rem; }
+  :focus-visible { outline: 2px solid var(--color-brand-teal); outline-offset: 2px; }
+  .on-dark :focus-visible { outline-color: #fff; }
+  .on-dark .on-light :focus-visible { outline-color: var(--color-brand-teal); }
+  summary { cursor: pointer; }
+}
+
+@layer components {
+  body { overflow-wrap: break-word; }
+  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply relative py-10 md:py-14 lg:py-16; }
+  .btn-primary, .btn-secondary, .btn-teal, .btn-ghost { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 px-6 py-2.5 text-center text-sm font-bold leading-snug cursor-pointer md:min-h-14 md:px-7; transition: transform .2s var(--ease-premium), box-shadow .2s var(--ease-premium), background-color .2s, border-color .2s; }
+  .btn-primary:hover, .btn-secondary:hover, .btn-teal:hover, .btn-ghost:hover { transform: translateY(-1px) scale(1.02); box-shadow: var(--shadow-soft); }
+  .btn-primary:active, .btn-secondary:active, .btn-teal:active, .btn-ghost:active { transform: scale(.98); box-shadow: none; }
+  .btn-primary { @apply border-brand-red bg-brand-red text-white hover:border-brand-red-dark hover:bg-brand-red-dark active:bg-brand-red-dark disabled:opacity-60; }
+  .btn-secondary { @apply border-brand-teal bg-surface text-brand-teal hover:bg-teal-50; }
+  .btn-teal { @apply border-brand-teal bg-brand-teal text-white hover:bg-teal-900; }
+  .btn-ghost { @apply border-white bg-transparent text-white hover:bg-white/10; }
+  .link { @apply inline-flex min-h-11 items-center gap-1 font-bold text-brand-teal underline-offset-4 hover:underline; }
+  .link-arrow::after { content: "→"; transition: transform .25s var(--ease-premium); }
+  .link-arrow:hover::after { transform: translateX(4px); }
+  .card { @apply rounded-3xl border border-line bg-surface p-6 md:p-8; }
+  .lift { transition: transform .35s var(--ease-premium), box-shadow .35s var(--ease-premium); }
+  .lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+  .lift .zoom img, .zoom:hover img { transform: scale(1.04); }
+  .zoom img { transition: transform .7s var(--ease-premium); }
+  .lift:not(:hover) .zoom:not(:hover) img { transform: none; }
+  .arch { border-radius: 999px 999px 1.5rem 1.5rem; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full bg-teal-100 px-3 py-1 text-sm font-semibold text-teal-900; }
+  .icon-tile { @apply flex size-14 shrink-0 items-center justify-center rounded-2xl border border-line bg-surface shadow-soft; }
+  @media (max-width: 359px) {
+    .btn-primary, .btn-secondary, .btn-teal, .btn-ghost { padding-inline: 1rem; }
+    .card { padding: 1.25rem; }
+  }
+  .field { @apply mt-1.5 min-h-12 w-full rounded-xl border border-muted/60 bg-surface px-3.5 py-2 text-base text-ink placeholder:text-muted/70 aria-[invalid=true]:border-2 aria-[invalid=true]:border-error; }
+}
+
+/* Hero entrance is transform-only so the largest paint is never delayed. */
+@keyframes rise { from { transform: translateY(18px); } to { transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
+@keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+@keyframes pop { from { transform: scale(.2); } 70% { transform: scale(1.15); } to { transform: none; } }
+@keyframes unveil { from { clip-path: inset(14% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@utility animate-rise { animation: rise .7s var(--ease-premium) both; }
+@utility animate-float { animation: float 7s ease-in-out infinite; }
+@utility animate-pop { animation: pop .45s var(--ease-premium) both; }
+@utility animate-shake { animation: shake .35s ease-in-out; }
+@utility animate-unveil { animation: unveil 1s var(--ease-premium) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .check-draw { stroke-dashoffset: 0 !important; }
+}
