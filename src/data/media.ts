@@ -1,38 +1,53 @@
 // Alt text is factual. Keep each provider's photos with that provider only.
 // TODO(client): confirm publication consent for every identifiable patient and staff member
-// (artemis examination photo, kapoor treatment-room photos, reception staff).
+// (reception staff and portraits). Photos showing patients are kept out of public/.
 import artemisReception from "../../public/images/artemis/artemis-reception.webp";
-import artemisExam from "../../public/images/artemis/artemis-dental-examination.webp";
 import artemisTeamDesk from "../../public/images/artemis/artemis-team-desk.webp";
 import artemisTeamChair from "../../public/images/artemis/artemis-team-chair.webp";
 import artemisTwo from "../../public/images/artemis/artemis-two-doctors.webp";
 import artemisRoom from "../../public/images/artemis/artemis-dentist-treatment-room.webp";
 import anjana from "../../public/images/artemis/dr-anjana-satyajit.webp";
+import niharika from "../../public/images/artemis/dr-niharika-singh.webp";
 import kapoorCorridor from "../../public/images/kapoor/kapoor-corridor.webp";
 import kapoorDesk from "../../public/images/kapoor/kapoor-consultation-desk.webp";
 import kapoorConsult from "../../public/images/kapoor/kapoor-consultation-room.webp";
 import kapoorCerts from "../../public/images/kapoor/kapoor-certificate-wall.webp";
-import kapoorRoom1 from "../../public/images/kapoor/kapoor-treatment-room-1.webp";
-import kapoorRoom2 from "../../public/images/kapoor/kapoor-treatment-room-2.webp";
-import kapoorRoom3 from "../../public/images/kapoor/kapoor-treatment-room-3.webp";
-import kapoorRoom4 from "../../public/images/kapoor/kapoor-treatment-room-4.webp";
+import kapoorReception from "../../public/images/kapoor/kapoor-reception.webp";
+import kapoorWaiting from "../../public/images/kapoor/kapoor-waiting-area.webp";
+import kapoorDentalArea from "../../public/images/kapoor/kapoor-dental-area.webp";
+import kapoorOperatory1 from "../../public/images/kapoor/kapoor-operatory-1.webp";
+import kapoorOperatory2 from "../../public/images/kapoor/kapoor-operatory-2.webp";
+import kapoorRooms from "../../public/images/kapoor/kapoor-treatment-rooms.webp";
+import ankush from "../../public/images/kapoor/dr-ankush-mahajan.webp";
+import tanya from "../../public/images/kapoor/dr-tanya-dhawan.webp";
+import anu from "../../public/images/kapoor/dr-anu-rathi.webp";
+import jitender from "../../public/images/kapoor/dr-jitender-khanna.webp";
+import renu from "../../public/images/kapoor/dr-renu-garg.webp";
 
 export const media = {
   artemisReception: { src: artemisReception, alt: "Reception desk at Artemis Hospitals, Gurugram" },
-  artemisExam: { src: artemisExam, alt: "Dental examination in a treatment room at Artemis Hospitals" },
   artemisTeamDesk: { src: artemisTeamDesk, alt: "Two clinicians in the dental department at Artemis Hospitals" },
   artemisTeamChair: { src: artemisTeamChair, alt: "Two clinicians beside a desk and dental chair at Artemis Hospitals" },
   artemisTwo: { src: artemisTwo, alt: "Two clinicians behind a dental chair at Artemis Hospitals" },
   artemisRoom: { src: artemisRoom, alt: "Clinician standing in the Artemis dental department" },
   anjana: { src: anjana, alt: "Portrait of Dr. Anjana Satyajit" },
-  kapoorCorridor: { src: kapoorCorridor, alt: "Corridor with glass partitions and waiting seats at Kapoor Dental Clinic" },
-  kapoorDesk: { src: kapoorDesk, alt: "Dr Rashi Kapoor seated at the consultation desk, Kapoor Dental Clinic" },
-  kapoorConsult: { src: kapoorConsult, alt: "Dr Rashi Kapoor in the consultation room at Kapoor Dental Clinic" },
-  kapoorCerts: { src: kapoorCerts, alt: "Wall of framed certificates at Kapoor Dental Clinic" },
-  kapoorRoom1: { src: kapoorRoom1, alt: "Dental treatment room with chair and equipment at Kapoor Dental Clinic" },
-  kapoorRoom2: { src: kapoorRoom2, alt: "Treatment area with clinic signage at Kapoor Dental Clinic" },
-  kapoorRoom3: { src: kapoorRoom3, alt: "Wide view of the treatment area at Kapoor Dental Clinic" },
-  kapoorRoom4: { src: kapoorRoom4, alt: "Treatment in progress in a treatment room at Kapoor Dental Clinic" },
+  // Cropped from the team photo; the client identified the person.
+  niharika: { src: niharika, alt: "Dr. Niharika Singh" },
+  kapoorCorridor: { src: kapoorCorridor, alt: "Corridor with glass partitions and waiting seats at Kapoor's Safe Hands Dental" },
+  kapoorDesk: { src: kapoorDesk, alt: "Dr Rashi Kapoor seated at the consultation desk, Kapoor's Safe Hands Dental" },
+  kapoorConsult: { src: kapoorConsult, alt: "Dr Rashi Kapoor in the consultation room at Kapoor's Safe Hands Dental" },
+  kapoorCerts: { src: kapoorCerts, alt: "Wall of framed certificates at Kapoor's Safe Hands Dental" },
+  kapoorReception: { src: kapoorReception, alt: "Reception desk with three team members and clinic signage at Kapoor's Safe Hands Dental" },
+  kapoorWaiting: { src: kapoorWaiting, alt: "Waiting area with sofas at Kapoor's Safe Hands Dental" },
+  kapoorDentalArea: { src: kapoorDentalArea, alt: "Dental area with chairs and glass partitions at Kapoor's Safe Hands Dental" },
+  kapoorOperatory1: { src: kapoorOperatory1, alt: "Operatory 1 with dental chair and equipment at Kapoor's Safe Hands Dental" },
+  kapoorOperatory2: { src: kapoorOperatory2, alt: "Operatory 2 with dental chair and equipment at Kapoor's Safe Hands Dental" },
+  kapoorRooms: { src: kapoorRooms, alt: "Treatment room with dental chair and clinic signage at Kapoor's Safe Hands Dental" },
+  ankush: { src: ankush, alt: "Portrait of Dr. Ankush Mahajan" },
+  tanya: { src: tanya, alt: "Portrait of Dr. Tanya Dhawan" },
+  anu: { src: anu, alt: "Portrait of Dr. Anu Rathi" },
+  jitender: { src: jitender, alt: "Portrait of Dr. Jitender Khanna" },
+  renu: { src: renu, alt: "Portrait of Dr. Renu Garg" },
 } as const;
 
 export type MediaId = keyof typeof media;

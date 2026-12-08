@@ -1,6 +1,6 @@
 /*
  * 03 Meet Stella. Asymmetric editorial introduction, then a ruled contact sheet.
- * No photo has been supplied, so the portrait panel is typographic: never a stand-in person.
+ * Without site.coordinator.photo the portrait panel is typographic: never a stand-in person.
  */
 import Image from "next/image";
 import { Mail, Phone } from "lucide-react";
@@ -19,9 +19,9 @@ function Portrait() {
       <div aria-hidden className="absolute -right-3 -top-3 bottom-6 left-6 rounded-t-[999px] rounded-b-3xl border border-brand-teal/40 md:-right-5 md:-top-5" />
       <div className="relative aspect-[5/6] overflow-hidden rounded-t-[999px] rounded-b-3xl bg-band shadow-lift sm:aspect-[4/5]">
         {c.photo ? (
-          <Parallax className="absolute -inset-y-6 inset-x-0">
-            <Image src={c.photo} alt={`${c.name}, ${c.title}`} fill sizes="(min-width: 1024px) 440px, 90vw" className="object-cover object-top" />
-          </Parallax>
+          <div className="zoom absolute inset-0">
+            <Image src={c.photo} alt={`${c.name}, ${c.title}`} fill sizes="(min-width: 1024px) 440px, 90vw" quality={90} className="object-cover object-[50%_12%]" />
+          </div>
         ) : (
           <>
             <Parallax className="absolute inset-0 flex items-center justify-center">

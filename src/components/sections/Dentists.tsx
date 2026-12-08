@@ -9,7 +9,7 @@ import { site } from "@/config/site";
 import { FormCta } from "@/components/ui/Cta";
 import { ImageReveal, Reveal } from "@/components/motion";
 
-const providerName = { artemis: site.providers.artemisName, kapoor: "Kapoor's Safe Hands Dental & Healthcare Centre" };
+const providerName = { artemis: site.providers.artemisName, kapoor: site.providers.kapoorName };
 const small = "text-xs font-bold uppercase tracking-[0.14em]";
 
 function Portrait({ d }: { d: Doctor }) {
@@ -60,7 +60,34 @@ function Profile({ d, flip }: { d: Doctor; flip: boolean }) {
   );
 }
 
+function TeamCard({ d }: { d: Doctor }) {
+  const photo = d.photo ? media[d.photo] : null;
+  return (
+    <article aria-label={d.name} className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-soft">
+      {photo && (
+        <div className="relative aspect-[4/5] bg-teal-100">
+          <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 220px, (min-width: 640px) 33vw, 50vw" placeholder="blur" className="object-cover object-top" />
+        </div>
+      )}
+      <div className="p-3 sm:p-4">
+        <h4 className="text-base font-extrabold leading-tight tracking-tight">{d.name}</h4>
+        <p className="mt-1 text-sm font-bold leading-snug text-brand-teal">{d.title}</p>
+        <p className="mt-2 text-xs text-muted">{d.experience}</p>
+        <details className="group mt-1 text-xs">
+          <summary className="link cursor-pointer list-none !text-xs">Profile<span aria-hidden className="transition-transform group-open:rotate-45">+</span></summary>
+          <div className="space-y-1.5 text-muted">
+            {d.qualifications && <p>{d.qualifications}</p>}
+            {d.memberships && <p>{d.memberships.join(" · ")}</p>}
+            {d.areas && <p>{d.areas.join(" · ")}</p>}
+          </div>
+        </details>
+      </div>
+    </article>
+  );
+}
+
 export function Dentists() {
+  const team = doctors.filter((d) => d.compact);
   return (
     <section id="dentists" aria-labelledby="dentists-title" className="section bg-surface-alt">
       <div className="wrap">
@@ -72,7 +99,14 @@ export function Dentists() {
           <p className="max-w-[50ch] text-muted md:text-[1.0625rem] lg:pb-2">Get to know the dental professionals associated with our selected providers in India. Explore their available profiles and understand the services they offer.</p>
         </Reveal>
 
-        {doctors.map((d, i) => <Profile key={d.name} d={d} flip={i % 2 === 1} />)}
+        {doctors.filter((d) => !d.compact).map((d, i) => <Profile key={d.name} d={d} flip={i % 2 === 1} />)}
+
+        <Reveal className="border-t border-line py-8">
+          <h3 className="!text-xl !font-extrabold !tracking-[-0.03em] md:!text-2xl">Specialists at {site.providers.kapoorShort}</h3>
+          <div className="mt-5 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+            {team.map((d) => <TeamCard key={d.name} d={d} />)}
+          </div>
+        </Reveal>
 
         <div className="border-t border-line pt-6 text-center">
           <FormCta className="btn-primary w-full sm:w-auto">REQUEST A CONSULTATION</FormCta>

@@ -5,13 +5,21 @@ import { Video } from "@/components/ui/Video";
 import { Reveal } from "@/components/motion";
 import { KapoorGallery } from "./KapoorGallery";
 
-const fullName = "Kapoor's Safe Hands Dental & Healthcare Centre";
+const fullName = site.providers.kapoorName;
+const address = "C-1533, Vyapar Kendra Road, opposite ROF Portico Mall, Sushant Lok Phase I, Sector 43, Gurugram 122009, Haryana, India";
+const specialities = ["Implantology", "Oral & maxillofacial surgery", "Cosmetic dentistry", "Periodontics", "Prosthodontics", "Orthodontics", "Endodontics"];
+const services = ["Dental implants", "Full-mouth rehabilitation", "Smile makeovers", "Veneers", "Porcelain crowns", "Metal-free crowns", "Dental bridges", "Dentures", "Root canal treatment", "Extractions", "Tooth-coloured restorations", "Teeth whitening", "Braces", "Invisalign", "Laser dentistry", "Children's dentistry"];
+// Clinic-supplied statements; keep them attributed to the clinic.
+const practices = ["Class B autoclave and UV sterilisation", "Disposable kits and cross-infection control", "Digital X-rays", "3D smile mock-ups", "Itemised bills"];
 
 export function KapoorProfile() {
   const videos: readonly string[] = site.media.kapoorVideos;
   const facts = [
     ["Provider", fullName],
-    ["Location", "Sector 43, Gurugram, Haryana, India"],
+    ["Address", address],
+    ["Established", "2018"],
+    ["From the airport", "18 km"],
+    ["Dental chairs", "2"],
     ["Setting", "Dedicated dental clinic"],
     ["Dentist", site.providers.kapoorDentist],
   ];
@@ -26,7 +34,6 @@ export function KapoorProfile() {
         </Reveal>
 
         <KapoorGallery>
-          {/* TODO(client): qualifications, registration, confirmed services, other clinicians. */}
           <Reveal className="mt-8 grid gap-6 border-t border-ink/20 pt-8 lg:grid-cols-[6fr_5fr] lg:gap-10">
             <dl>
               {facts.map(([k, v]) => (
@@ -41,6 +48,17 @@ export function KapoorProfile() {
               <p>The treating clinician for implants, oral surgery or other specialist work will be identified for your case.</p>
             </div>
           </Reveal>
+          <Reveal className="mt-6 grid gap-4 md:grid-cols-3">
+            {([["Specialities", specialities], ["Services", services], ["Hygiene and technology, as described by the clinic", practices]] as const).map(([title, items]) => (
+              <div key={title} className="rounded-3xl border border-line bg-surface-alt p-5">
+                <h3 className="!text-sm !font-bold uppercase tracking-[0.12em] text-brand-teal">{title}</h3>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {items.map((x) => <li key={x} className="rounded-full border border-line bg-surface px-3 py-1 text-sm font-semibold">{x}</li>)}
+                </ul>
+              </div>
+            ))}
+          </Reveal>
+          <p className="mt-3 text-sm text-muted">The clinic&apos;s profile names Straumann and Nobel implants and VITA ceramics, while its rate list quotes an Osstem implant. The brand and material for your case are confirmed in your quotation.</p>
           {videos.map((v, i) => <Video key={v} src={v} poster={media.kapoorCorridor.src.src} label={`Watch clinic video ${i + 1}`} />)}
         </KapoorGallery>
       </div>

@@ -9,7 +9,7 @@ import { Stagger, StaggerItem } from "@/components/motion";
 const Lightbox = dynamic(() => import("@/components/ui/Lightbox"), { ssr: false });
 
 // The first four make the triptych; the viewer also holds the remaining views without close-up patients.
-const ids: MediaId[] = ["kapoorCorridor", "kapoorDesk", "kapoorRoom2", "kapoorCerts", "kapoorConsult"];
+const ids: MediaId[] = ["kapoorRooms", "kapoorReception", "kapoorDentalArea", "kapoorWaiting", "kapoorOperatory1", "kapoorOperatory2", "kapoorCorridor", "kapoorDesk", "kapoorCerts", "kapoorConsult"];
 
 /** Triptych gallery with the section's details between it and the two actions. */
 export function KapoorGallery({ children }: { children: React.ReactNode }) {
@@ -29,15 +29,15 @@ export function KapoorGallery({ children }: { children: React.ReactNode }) {
     <>
       <Stagger as="div" className="mt-8 grid grid-cols-2 items-start gap-4 md:grid-cols-[3fr_4fr_3fr] md:gap-6">
         <StaggerItem as="div" className="order-1 col-span-2 md:order-2 md:col-span-1">
-          {shot("kapoorCorridor", "Corridor and waiting seats", "arch aspect-[3/4]", "(min-width: 768px) 40vw, 100vw")}
+          {shot("kapoorRooms", "Treatment room", "arch aspect-[3/4]", "(min-width: 768px) 40vw, 100vw")}
           <p className="relative z-10 mx-auto -mt-14 mb-6 w-fit max-w-[90%] rounded-full bg-band px-5 py-2 text-center text-xs font-bold uppercase tracking-[0.14em] text-white">Kapoor&apos;s Safe Hands Dental</p>
         </StaggerItem>
         <StaggerItem as="div" className="order-2 md:order-1 md:mt-16">
-          {shot("kapoorDesk", "Consultation desk", "rounded-3xl aspect-[4/5]", "(min-width: 768px) 30vw, 50vw")}
+          {shot("kapoorReception", "Reception", "rounded-3xl aspect-[4/5]", "(min-width: 768px) 30vw, 50vw")}
         </StaggerItem>
         <StaggerItem as="div" className="order-3 space-y-4 md:mt-10 md:space-y-6">
-          {shot("kapoorRoom2", "Treatment area", "rounded-3xl aspect-[4/5] md:aspect-square", "(min-width: 768px) 30vw, 50vw")}
-          <div className="max-md:hidden">{shot("kapoorCerts", "Certificate wall", "rounded-3xl aspect-[4/3]", "30vw")}</div>
+          {shot("kapoorDentalArea", "Dental area", "rounded-3xl aspect-[4/5] md:aspect-square", "(min-width: 768px) 30vw, 50vw")}
+          <div className="max-md:hidden">{shot("kapoorWaiting", "Waiting area", "rounded-3xl aspect-[4/3]", "30vw")}</div>
         </StaggerItem>
       </Stagger>
 

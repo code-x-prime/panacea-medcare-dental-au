@@ -11,7 +11,7 @@ export const treatmentOptions = {
 
 export const providerOptions = {
   artemis: "Artemis Hospitals",
-  kapoor: "Kapoor Dental Clinic",
+  kapoor: "Kapoor's Safe Hands Dental & Healthcare Centre",
   "not-sure": "Not sure",
 } as const;
 

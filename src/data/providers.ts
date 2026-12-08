@@ -4,9 +4,9 @@ export const providerCards = [
   { id: "artemis", title: "Artemis Hospitals, Gurugram", kind: "Hospital-based dental care", image: "artemisReception", anchor: "artemis",
     text: "Explore dental treatment within a JCI Accredited Multi Super specialty hospital environment, with access to the dental services and clinicians confirmed as available for your case.",
     explore: "EXPLORE ARTEMIS DENTAL SERVICES" },
-  { id: "kapoor", title: `${site.providers.kapoorName} — ${site.providers.kapoorDentist}`, kind: "Specialist-led dental clinic option", image: "kapoorRoom2", anchor: "kapoor",
+  { id: "kapoor", title: `${site.providers.kapoorName} — ${site.providers.kapoorDentist}`, kind: "Specialist-led dental clinic option", image: "kapoorDentalArea", anchor: "kapoor",
     text: "Explore personalised dental treatment options with Dr Rashi Kapoor and the clinic's relevant dental team.",
-    explore: "EXPLORE KAPOOR DENTAL CLINIC" },
+    explore: "EXPLORE KAPOOR'S SAFE HANDS DENTAL" },
 ] as const;
 
 export const artemisProfile = {

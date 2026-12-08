@@ -44,3 +44,6 @@ next-env.d.ts
 /assets-source/
 /data/
 !.env.example
+
+# raw files from the client
+client-files/

@@ -1,7 +1,7 @@
 /*
  * 13 Facilities: a photo tour in two rooms. Artemis is wide and horizontal on white; Kapoor is
  * vertical and staggered on dark teal. Photos with a clearly identifiable patient are left out.
- * TODO(client): imaging, sterilisation, equipment and accessibility details are not supplied; do not claim them.
+ * TODO(client): accessibility details are not supplied; do not claim them.
  */
 import { artemisProfile } from "@/data/providers";
 import { Reveal } from "@/components/motion";
@@ -15,11 +15,16 @@ const artemis: Shot[] = [
 ];
 
 const kapoor: Shot[] = [
-  { id: "kapoorCorridor", caption: "Corridor and waiting seats", cell: "col-span-2 md:col-span-1 md:row-span-2", frame: "aspect-[3/4] rounded-t-[999px] rounded-b-3xl" },
-  { id: "kapoorRoom2", caption: "Treatment area with clinic signage", cell: "col-span-2", frame: "aspect-[16/10] rounded-3xl" },
-  { id: "kapoorConsult", caption: "Consultation room", cell: "", frame: "aspect-[4/5] rounded-t-[999px] rounded-b-2xl" },
-  { id: "kapoorDesk", caption: "Consultation desk", cell: "", frame: "aspect-[4/5] rounded-2xl" },
-  { id: "kapoorCerts", caption: "Certificate wall", cell: "col-span-2 md:col-span-3", frame: "aspect-[4/3] md:aspect-[21/9] rounded-2xl" },
+  { id: "kapoorReception", caption: "Reception", cell: "col-span-2", frame: "aspect-[4/3] rounded-3xl" },
+  { id: "kapoorRooms", caption: "Treatment room", cell: "", frame: "aspect-[2/3] md:aspect-[13/20] rounded-t-[999px] rounded-b-3xl" },
+  { id: "kapoorWaiting", caption: "Waiting area", cell: "", frame: "aspect-[4/3] rounded-2xl" },
+  { id: "kapoorDentalArea", caption: "Dental area", cell: "", frame: "aspect-[4/3] rounded-2xl" },
+  { id: "kapoorOperatory1", caption: "Operatory 1", cell: "", frame: "aspect-[4/3] rounded-2xl" },
+  { id: "kapoorOperatory2", caption: "Operatory 2", cell: "", frame: "aspect-[4/3] rounded-2xl" },
+  { id: "kapoorCorridor", caption: "Corridor and waiting seats", cell: "", frame: "aspect-[4/3] rounded-2xl" },
+  { id: "kapoorConsult", caption: "Consultation room", cell: "", frame: "aspect-[4/3] rounded-2xl" },
+  { id: "kapoorDesk", caption: "Consultation desk", cell: "", frame: "aspect-[4/3] rounded-2xl" },
+  { id: "kapoorCerts", caption: "Certificate wall", cell: "col-span-2", frame: "aspect-[4/3] md:aspect-[8/3] rounded-2xl" },
 ];
 
 function Heading({ n, name, location, children, dark = false }: { n: string; name: string; location: string; children: React.ReactNode; dark?: boolean }) {

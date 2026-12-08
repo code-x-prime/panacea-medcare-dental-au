@@ -14,8 +14,8 @@ export const site = {
     name: "Stella",
     // TODO(client): the brief says "Dr. Stella" once. "Dr." is omitted because her title is non-clinical.
     title: "Australia Patient Coordinator",
-    // TODO(client): supply Stella's photo, save it in /public/images/ and put its path here.
-    photo: "",
+    // Supplied by the client. Set to "" to fall back to the initial.
+    photo: "/images/stella.webp",
     phoneDisplay: "+61 474557062",
     phoneHref: "tel:+61474557062",
     whatsappNumber: "61474557062",
@@ -30,8 +30,8 @@ export const site = {
   },
   providers: {
     artemisName: "Artemis Hospitals",
-    // TODO(client): confirm official clinic name. Signage in the photos reads "KAPOOR'S SAFE HANDS DENTAL".
-    kapoorName: "Kapoor Dental Clinic",
+    kapoorName: "Kapoor's Safe Hands Dental & Healthcare Centre",
+    kapoorShort: "Kapoor's Safe Hands Dental",
     kapoorDentist: "Dr Rashi Kapoor",
   },
   media: {

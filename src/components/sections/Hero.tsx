@@ -64,7 +64,7 @@ export function Hero() {
             <div style={delay(0.35)} className="animate-unveil arch relative aspect-[3/4.3] overflow-hidden border-4 border-surface-alt bg-teal-100 shadow-lift md:border-8 lg:aspect-auto lg:min-h-0 lg:flex-1">
               <Image src={kapoor.src} alt={kapoor.alt} fill priority placeholder="blur" sizes="(min-width: 1024px) 240px, 34vw" className="object-cover" />
             </div>
-            <Caption n="02">{site.providers.kapoorName}</Caption>
+            <Caption n="02">{site.providers.kapoorShort}</Caption>
           </figure>
         </div>
       </div>

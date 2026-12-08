@@ -1,4 +1,4 @@
-import { inr } from "@/data/pricing";
+import { inr, kapoorInr, kapoorRates } from "@/data/pricing";
 
 const rate = Number(process.env.INR_TO_AUD_RATE); // INR per 1 AUD
 const date = process.env.PRICE_RATE_DATE?.trim();
@@ -22,3 +22,19 @@ export const indicative: Record<string, string | null> = {
   fullMouth: range(...inr.fullMouth),
   veneers: from(inr.veneers6),
 };
+
+export const kapoorIndicative = {
+  single: from(kapoorInr.implant + kapoorInr.implantCrown),
+  fullMouthImplants: range(...kapoorInr.fullMouthImplants),
+  fullMouth: range(...kapoorInr.fullMouth),
+  veneers: from(kapoorInr.veneerPerTooth),
+  boneGraft: from(kapoorInr.boneGraft),
+};
+
+export const kapoorPriceList = kapoorRates.map((g) => ({
+  group: g.group,
+  items: g.items.map(([label, amount, plus]) => ({
+    label,
+    price: typeof amount !== "number" ? range(...amount) : plus ? from(amount) : ratesReady ? aud(amount) : null,
+  })),
+}));
