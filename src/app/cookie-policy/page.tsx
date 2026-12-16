@@ -23,7 +23,7 @@ function Part({ title, children }: { title: string; children: React.ReactNode })
 }
 
 export default function Page() {
-  const { email, phoneDisplay, phoneHref, address } = site.coordinator;
+  const { email, phoneDisplay, phoneHref } = site.coordinator;
   return (
     <div className="wrap section max-w-3xl">
       <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-teal">Legal</p>
@@ -66,7 +66,6 @@ export default function Page() {
 
       <Part title="Contact us">
         <p>Questions about this policy can be sent to <a href={`mailto:${email}`} className="break-all underline">{email}</a> or discussed by phone on <a href={phoneHref} className="underline">{phoneDisplay}</a>.</p>
-        <p>{site.brand.name}, {address}</p>
         <p>See also our <Link href="/privacy-policy" className="underline">Privacy Policy</Link>.</p>
       </Part>
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
-import { HeartHandshake, MapPin, Menu, Phone, X } from "lucide-react";
+import { HeartHandshake, Menu, Phone, X } from "lucide-react";
 import { site, whatsappHref, hoursText } from "@/config/site";
 import { Logo } from "@/components/ui/Logo";
 import { FormCta } from "@/components/ui/Cta";
@@ -153,11 +153,7 @@ export function Header() {
               <span className="text-teal-100">{c.name}</span>
               <span className="font-bold tabular-nums">{c.phoneDisplay}</span>
             </a>
-            <p className="hidden max-w-[15.5rem] items-start gap-2 border-l border-white/20 pl-4 text-xs leading-snug text-teal-100 xl:flex">
-              <MapPin aria-hidden className="mt-0.5 size-3.5 shrink-0" />{c.address}.
-            </p>
           </div>
-          <p className="hidden text-xs leading-snug text-teal-100 md:block xl:hidden">{c.address}.</p>
         </div>
       </div>
       {/* The margin makes up the height lost when compact, so the page never jumps. */}

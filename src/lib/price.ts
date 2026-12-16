@@ -18,8 +18,8 @@ export const singleImplantMatrix = inr.implants.map((i) => ({
 
 export const indicative: Record<string, string | null> = {
   single: from(inr.implants[0].amount + inr.crowns[0].amount),
-  allOn4: from(inr.allOn4PerArch),
-  fullMouth: range(...inr.fullMouth),
+  allOn4: ratesReady ? "from A$8,500" : null, // client-set display figure
+  fullMouth: ratesReady ? "A$6,000 – A$10,000" : null, // client-set display figure
   veneers: from(inr.veneers6),
 };
 
@@ -38,3 +38,6 @@ export const kapoorPriceList = kapoorRates.map((g) => ({
     price: typeof amount !== "number" ? range(...amount) : plus ? from(amount) : ratesReady ? aud(amount) : null,
   })),
 }));
+
+/** Client asked for A$10,500 to be shown, in place of the converted figure for All-on-6. */
+export const allOn6 = ratesReady ? "from A$10,500" : null;

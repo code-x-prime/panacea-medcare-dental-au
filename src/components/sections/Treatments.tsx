@@ -4,8 +4,7 @@
  */
 import { Icon } from "@/components/ui/Icon";
 import { treatments } from "@/data/treatments";
-import { inr } from "@/data/pricing";
-import { from, indicative } from "@/lib/price";
+import { allOn6, indicative } from "@/lib/price";
 import { FormCta } from "@/components/ui/Cta";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import type { TreatmentId } from "@/data/options";
@@ -155,7 +154,7 @@ export function Treatments() {
               </div>
               <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
                 <Explore id="all-on-4-6" name="All-on-6" dark />
-                <Price value={from(inr.allOn6PerArch)} perArch dark />
+                <Price value={allOn6} perArch dark />
               </div>
             </article>
           </StaggerItem>

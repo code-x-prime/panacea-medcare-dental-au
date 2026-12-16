@@ -17,6 +17,7 @@ import { Aftercare } from "@/components/sections/Aftercare";
 import { Experiences } from "@/components/sections/Care";
 import { WhyPanacea } from "@/components/sections/WhyPanacea";
 import { Faq, Enquiry, FinalCta } from "@/components/sections/Closing";
+import { Travel } from "@/components/sections/Travel";
 import { StickyBar } from "@/components/layout/StickyBar";
 
 const title = "Dental Implants in India for Australian Patients | Panacea Medcare";
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   alternates: { canonical: site.pagePath },
   openGraph: {
     title, description, url: site.pagePath, siteName: site.brand.name, locale: "en_AU", type: "website",
-    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "Reception desk at Artemis Hospitals, Gurugram" }],
+    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "Reception desk at Artemis Hospitals, Gurugram, NCR" }],
   },
 };
 
@@ -54,6 +55,7 @@ export default function Page() {
       <WhyPanacea />
       <Faq />
       <Enquiry />
+      <Travel />
       <FinalCta />
       <StickyBar />
     </>

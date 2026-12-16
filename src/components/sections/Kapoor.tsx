@@ -6,7 +6,7 @@ import { Reveal } from "@/components/motion";
 import { KapoorGallery } from "./KapoorGallery";
 
 const fullName = site.providers.kapoorName;
-const address = "C-1533, Vyapar Kendra Road, opposite ROF Portico Mall, Sushant Lok Phase I, Sector 43, Gurugram 122009, Haryana, India";
+const address = "C-1533, Vyapar Kendra Road, opposite ROF Portico Mall, Sushant Lok Phase I, Sector 43, Gurugram 122009, NCR, India";
 const specialities = ["Implantology", "Oral & maxillofacial surgery", "Cosmetic dentistry", "Periodontics", "Prosthodontics", "Orthodontics", "Endodontics"];
 const services = ["Dental implants", "Full-mouth rehabilitation", "Smile makeovers", "Veneers", "Porcelain crowns", "Metal-free crowns", "Dental bridges", "Dentures", "Root canal treatment", "Extractions", "Tooth-coloured restorations", "Teeth whitening", "Braces", "Invisalign", "Laser dentistry", "Children's dentistry"];
 // Clinic-supplied statements; keep them attributed to the clinic.
@@ -29,7 +29,7 @@ export function KapoorProfile() {
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-teal">OUR DENTAL PROVIDER · GURUGRAM</p>
           <h2 id="kapoor-title" className="mt-4 !text-[clamp(1.625rem,1.6vw+1.1rem,2.375rem)] !font-extrabold !leading-[1.06] !tracking-[-0.04em]">Meet Kapoor&apos;s <span className="text-brand-teal">Safe Hands Dental</span></h2>
-          <p className="mt-4 font-bold">Sector 43, Gurugram, Haryana, India</p>
+          <p className="mt-4 font-bold">Sector 43, Gurugram, NCR, India</p>
           <p className="mx-auto mt-3 max-w-[60ch] text-muted md:text-[1.0625rem]">Explore {fullName}, a dedicated dental clinic offering a range of dental care options for patients considering treatment in India.</p>
         </Reveal>
 

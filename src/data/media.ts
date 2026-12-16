@@ -23,9 +23,22 @@ import tanya from "../../public/images/kapoor/dr-tanya-dhawan.webp";
 import anu from "../../public/images/kapoor/dr-anu-rathi.webp";
 import jitender from "../../public/images/kapoor/dr-jitender-khanna.webp";
 import renu from "../../public/images/kapoor/dr-renu-garg.webp";
+import artemisBuilding from "../../public/images/artemis/artemis-building.webp";
+
+import artemisLobby from "../../public/images/artemis/artemis-lobby.webp";
+
+import kapoorSmileWall from "../../public/images/kapoor/kapoor-smile-wall.webp";
+
+import kapoorOpenClinic from "../../public/images/kapoor/kapoor-open-clinic.webp";
+import kapoorChairs from "../../public/images/kapoor/kapoor-chairs-glass.webp";
 
 export const media = {
-  artemisReception: { src: artemisReception, alt: "Reception desk at Artemis Hospitals, Gurugram" },
+  kapoorOpenClinic: { src: kapoorOpenClinic, alt: "Open treatment area with dental chair and consultation desk at Kapoor's Safe Hands Dental" },
+  kapoorChairs: { src: kapoorChairs, alt: "Two dental chairs separated by a glass screen at Kapoor's Safe Hands Dental" },
+  kapoorSmileWall: { src: kapoorSmileWall, alt: "Wall with smile photographs and a patient welcome sign at Kapoor's Safe Hands Dental" },
+  artemisLobby: { src: artemisLobby, alt: "Reception lobby at Artemis Hospitals, Gurugram, NCR" },
+  artemisBuilding: { src: artemisBuilding, alt: "Artemis Hospitals building, Gurugram, NCR" },
+  artemisReception: { src: artemisReception, alt: "Reception desk at Artemis Hospitals, Gurugram, NCR" },
   artemisTeamDesk: { src: artemisTeamDesk, alt: "Two clinicians in the dental department at Artemis Hospitals" },
   artemisTeamChair: { src: artemisTeamChair, alt: "Two clinicians beside a desk and dental chair at Artemis Hospitals" },
   artemisTwo: { src: artemisTwo, alt: "Two clinicians behind a dental chair at Artemis Hospitals" },

@@ -12,7 +12,7 @@ const label = "text-xs font-bold uppercase tracking-[0.14em] text-brand-teal";
 
 export function ArtemisProfile() {
   const team = doctors.filter((d) => d.provider === "artemis");
-  const facts = [["Provider", "Artemis Hospitals"], ["Location", "Sector 51, Gurugram, Haryana, India"], ["Established", "2007"]];
+  const facts = [["Provider", "Artemis Hospitals"], ["Location", "Sector 51, Gurugram, NCR, India"], ["Established", "2007"]];
   return (
     <section id="artemis" aria-labelledby="artemis-title" className="section overflow-hidden bg-surface-alt">
       <div className="wrap">
@@ -22,8 +22,8 @@ export function ArtemisProfile() {
             <h2 id="artemis-title" className="mt-4 !text-[clamp(1.625rem,1.6vw+1.1rem,2.375rem)] !font-extrabold !leading-[1.04] !tracking-[-0.045em]">Discover <span className="text-brand-teal">Artemis Hospitals</span></h2>
           </div>
           <div className="lg:pb-2">
-            <p className="font-bold">Sector 51, Gurugram, India</p>
-            <p className="mt-2 max-w-[52ch] text-muted md:text-[1.0625rem]">Explore Artemis Hospitals, a multispecialty hospital in Gurugram, with dental services and a wider hospital environment for patients considering treatment options in India.</p>
+            <p className="font-bold">Sector 51, Gurugram, NCR, India</p>
+            <p className="mt-2 max-w-[52ch] text-muted md:text-[1.0625rem]">Explore Artemis Hospitals, a JCI Accredited Super Speciality Hospital in Gurugram, NCR, with dental services and a wider hospital environment for patients considering treatment options in India.</p>
           </div>
         </Reveal>
 

@@ -5,12 +5,30 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/config/site";
 import { contactMethods, contactTimes, providerOptions, states, timeframes, treatmentOptions } from "@/data/options";
-import { validateForm } from "@/lib/leadSchema";
+import { fileError, validateForm } from "@/lib/leadSchema";
 import { track } from "@/lib/analytics";
 import { getAttribution } from "@/lib/utm";
 
 type Variant = "full" | "quote";
 type Errors = Record<string, string>;
+type Reply = { status: number; body: { ok?: boolean; message?: string; errors?: Errors } | null };
+
+/** XMLHttpRequest rather than fetch, because only it reports upload progress. */
+const send = (data: FormData, onProgress: (percent: number) => void) =>
+  new Promise<Reply>((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/lead");
+    xhr.timeout = 90_000;
+    xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(Math.round((e.loaded / e.total) * 100));
+    xhr.onload = () => {
+      let body: Reply["body"] = null;
+      try { body = JSON.parse(xhr.responseText); } catch { /* a proxy error page, for example */ }
+      resolve({ status: xhr.status, body });
+    };
+    xhr.onerror = () => reject("network");
+    xhr.ontimeout = () => reject("timeout");
+    xhr.send(data);
+  });
 
 /**
  * The one enquiry form: fields, placeholders and layout are edited here for every place it appears.
@@ -25,6 +43,9 @@ export function EnquiryForm({ variant }: { variant: Variant }) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [callback, setCallback] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [picked, setPicked] = useState<File | null>(null);
+  const sending = useRef(false);
 
   useEffect(() => {
     const prefill = (provider?: string | null, treatment?: string | null, wantsCall?: boolean) => {
@@ -62,24 +83,30 @@ export function EnquiryForm({ variant }: { variant: Variant }) {
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending.current) return; // blocks a double submit before the button re-renders
     const data = new FormData(e.currentTarget);
     const { lead, errors: found } = validateForm(data);
     if (!lead) { setMessage("Please check the highlighted fields."); showErrors(found); return; }
     data.set("attribution", JSON.stringify(getAttribution()));
-    setBusy(true); setMessage(""); setErrors({});
+    sending.current = true;
+    setBusy(true); setMessage(""); setErrors({}); setProgress(0);
+    const failed = (text: string, fields: Errors = {}) => {
+      sending.current = false;
+      setBusy(false); setMessage(text); showErrors(fields);
+    };
+    const retry = `Please try again, or call ${site.coordinator.phoneDisplay}.`;
     try {
-      const res = await fetch("/api/lead", { method: "POST", body: data });
-      const json = await res.json();
-      if (!res.ok) { setMessage(json.message); showErrors(json.errors ?? {}); setBusy(false); return; }
-      const params = { provider: lead.provider ?? "not-sure", treatment: lead.treatment, section_id: full ? "enquiry" : "quote" };
-      track("form_submit", params);
-      track(full ? "assessment_request" : "quote_request", params);
-      sessionStorage.setItem("pm_submitted", "1");
-      router.push("/thank-you");
-    } catch {
-      setMessage(`Something went wrong. Please try again, or call ${site.coordinator.phoneDisplay}.`);
-      setBusy(false);
+      const res = await send(data, setProgress);
+      if (res.status >= 300 || !res.body?.ok) { failed(res.body?.message ?? `We could not send your enquiry. ${retry}`, res.body?.errors); return; }
+    } catch (err) {
+      failed(err === "timeout" ? `This is taking too long. Check your connection. ${retry}` : `${navigator.onLine ? "Something went wrong." : "You appear to be offline."} ${retry}`);
+      return;
     }
+    const params = { provider: lead.provider ?? "not-sure", treatment: lead.treatment, section_id: full ? "enquiry" : "quote" };
+    track("form_submit", params);
+    track(full ? "assessment_request" : "quote_request", params);
+    sessionStorage.setItem("pm_submitted", "1");
+    router.push("/thank-you");
   }
 
   const a11y = (name: string) => ({
@@ -166,7 +193,13 @@ export function EnquiryForm({ variant }: { variant: Variant }) {
       <div className="rounded-2xl border-2 border-dashed border-brand-teal/40 bg-surface-alt p-4 @lg:col-span-2">
         <Upload aria-hidden className="mb-2 size-6 text-brand-teal" />
         <label htmlFor={id("file")} className="font-bold">Quotation, dental reports or treatment plan <span className="font-normal text-muted">(optional; PDF, JPG or PNG, up to 4 MB)</span></label>
-        <input type="file" {...a11y("file")} accept=".pdf,.jpg,.jpeg,.png" className="field min-w-0 py-2.5 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-teal-100 file:px-4 file:py-1.5 file:font-bold file:text-teal-900" />
+        <input type="file" {...a11y("file")} onChange={(e) => {
+          const f = e.target.files?.[0] ?? null;
+          const problem = fileError(f);
+          setPicked(problem ? null : f);
+          setErrors((now) => { const next = { ...now }; delete next.file; return problem ? { ...next, file: problem } : next; });
+        }} accept=".pdf,.jpg,.jpeg,.png" className="field min-w-0 py-2.5 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-teal-100 file:px-4 file:py-1.5 file:font-bold file:text-teal-900" />
+        {picked && <p className="mt-2 break-all text-sm font-semibold text-brand-teal">✓ {picked.name} ({(picked.size / 1024 / 1024).toFixed(2)} MB) ready to upload</p>}
         {error("file")}
       </div>
 
@@ -180,7 +213,18 @@ export function EnquiryForm({ variant }: { variant: Variant }) {
 
       <div className="@lg:col-span-2">
         <p role="alert" className="font-bold text-error">{message}</p>
-        <button type="submit" disabled={busy} className="btn-primary w-full">
+        {busy && (
+          <div className="mb-3" role="status">
+            <div className="flex justify-between text-sm font-bold text-brand-teal">
+              <span>{progress < 100 ? (picked ? "Uploading your document…" : "Sending your enquiry…") : "Almost done, please wait…"}</span>
+              <span className="tabular-nums">{progress}%</span>
+            </div>
+            <div role="progressbar" aria-label="Upload progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} className="mt-1 h-2 overflow-hidden rounded-full bg-teal-100">
+              <div className="h-full rounded-full bg-brand-teal transition-[width] duration-300" style={{ width: `${progress}%` }} />
+            </div>
+          </div>
+        )}
+        <button type="submit" disabled={busy} aria-busy={busy} className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70">
           {busy && <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />}
           {busy ? "Sending…" : full ? "SUBMIT MY DENTAL ENQUIRY" : "REQUEST MY QUOTE ASSESSMENT"}
         </button>

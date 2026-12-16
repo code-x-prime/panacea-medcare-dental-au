@@ -11,12 +11,11 @@ const others = [["Privacy Policy", "/privacy-policy"], ["Cookie Policy", "/cooki
 export type LegalSection = [title: string, body: React.ReactNode];
 
 export function LegalPage({ title, intro, sections }: { title: string; intro: string; sections: LegalSection[] }) {
-  const { email, phoneDisplay, phoneHref, address } = site.coordinator;
+  const { email, phoneDisplay, phoneHref } = site.coordinator;
   const all: LegalSection[] = [
     ...sections,
     ["Contact us", <>
       <p>Email <a href={`mailto:${email}`} className="break-all underline">{email}</a> or call <a href={phoneHref} className="underline">{phoneDisplay}</a>.</p>
-      <p>{site.brand.name}, {address}</p>
     </>],
   ];
   return (

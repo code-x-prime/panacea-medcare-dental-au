@@ -83,7 +83,7 @@ export function FinalCta() {
       <div className="wrap">
         <Reveal className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-3xl bg-teal-100 lg:grid-cols-[5fr_7fr]">
           <div className="relative aspect-[16/9] md:aspect-[21/9] lg:aspect-auto lg:min-h-full">
-            <Image src={media.artemisReception.src} alt={media.artemisReception.alt} fill sizes="(min-width: 1024px) 500px, 100vw" placeholder="blur" className="object-cover" />
+            <Image src={media.artemisLobby.src} alt={media.artemisLobby.alt} fill sizes="(min-width: 1024px) 500px, 100vw" placeholder="blur" className="object-cover" />
           </div>
           <div className="p-6 md:p-7">
             <h2 id="final-cta-title" className="!text-[clamp(1.25rem,0.8vw+1rem,1.75rem)] !font-extrabold !leading-tight !tracking-[-0.03em]">Explore Your Dental Options Before You Decide</h2>

@@ -1,15 +1,15 @@
 /*
- * 11 Australia and India. Equal halves, no savings: the project holds no Australian price data, so the
- * Australian column says so. Indian figures come from data/pricing.ts through lib/price.ts.
+ * 11 Australia and India. Equal halves, no savings claims. Australian figures are approximate ones
+ * supplied by the client; Indian figures come from data/pricing.ts through lib/price.ts.
  */
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { site } from "@/config/site";
 import { inr } from "@/data/pricing";
-import { from, indicative, rateNote } from "@/lib/price";
+import { allOn6, indicative, rateNote } from "@/lib/price";
 import { FormCta } from "@/components/ui/Cta";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 
-// TODO(client): if sourced Australian fees for the same scope are supplied, add them here with the source and date.
+// TODO(client): supply the source and date for the Australian figures in the treatment rows.
 const costItems = [
   ["Dental treatment", "Individual estimate", "Individual estimate"],
   ["Imaging and diagnostics", "Confirm inclusions", "Included, as confirmed in your quotation"], // TODO(client): verify imaging is included
@@ -67,13 +67,13 @@ function Rows({ label, rows, big = false }: { label: string; rows: React.ReactNo
 }
 
 export function Comparison() {
-  const unavailable = <span className="text-muted">Price information unavailable</span>;
+  const au = (v: string) => <span className="text-lg font-extrabold tabular-nums tracking-tight md:text-xl">{v}</span>;
   const price = (v: string | null) => v ?? <span className="text-base font-semibold">Request an individual estimate</span>;
   const treatments: React.ReactNode[][] = [
-    ["Dental implants", unavailable, price(indicative.single), `Single implant with crown: ${inr.implants[0].label} with ${inr.crowns[0].label}.`],
-    ["All-on-4", unavailable, price(indicative.allOn4), "Per arch."],
-    ["All-on-6", unavailable, price(from(inr.allOn6PerArch)), "Per arch."],
-    ["Veneers", unavailable, price(indicative.veneers), "For 6 veneers (canine to canine)."],
+    ["Dental implants", au("A$3,000 onwards"), price(indicative.single), `Single implant with crown: ${inr.implants[0].label} with ${inr.crowns[0].label}.`],
+    ["All-on-4", au("A$20,000 onwards"), price(indicative.allOn4), "Per arch."],
+    ["All-on-6", au("A$25,000 onwards"), price(allOn6), "Per arch."],
+    ["Veneers", au("A$5,000 onwards"), price(indicative.veneers), "For 6 veneers (canine to canine)."],
   ];
   return (
     <section id="comparison" aria-labelledby="comparison-title" className="section bg-surface">
@@ -86,12 +86,13 @@ export function Comparison() {
 
         <Reveal className="relative mt-8 grid overflow-hidden rounded-[2rem] md:grid-cols-2">
           <Country name="Australia" place="Local treatment">Use the written quote from your Australian dentist as your point of comparison.</Country>
-          <Country name="India" place="Gurugram" india>Indicative prices at {site.providers.artemisName}, shown in Australian Dollars (AUD).</Country>
+          <Country name="India" place="Gurugram, NCR" india>Indicative prices at {site.providers.artemisName}, shown in Australian Dollars (AUD).</Country>
           <span aria-hidden className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-surface bg-surface text-xl font-bold text-brand-teal shadow-soft">⇄</span>
         </Reveal>
 
         <div className="mt-8">
           <Rows big label="Indicative treatment prices, Australia and India" rows={treatments} />
+          <p className="mt-3 text-sm text-muted">Australian figures are approximate and vary between dentists. Compare them with your own written quote for the same treatment.</p>
           {rateNote && <p className="mt-3 text-sm text-muted">{rateNote}</p>}
         </div>
 

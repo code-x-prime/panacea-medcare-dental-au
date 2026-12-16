@@ -5,7 +5,7 @@
 import { site } from "@/config/site";
 import { inr } from "@/data/pricing";
 import type { TreatmentId } from "@/data/options";
-import { from, indicative, kapoorIndicative, kapoorPriceList, rateNote, ratesReady, singleImplantMatrix } from "@/lib/price";
+import { allOn6, indicative, kapoorIndicative, kapoorPriceList, rateNote, ratesReady, singleImplantMatrix } from "@/lib/price";
 import { FormCta } from "@/components/ui/Cta";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 
@@ -51,18 +51,17 @@ export function Pricing() {
     { label: "Dental implants: single implant with crown", id: "single-implant", price: indicative.single, kapoor: kapoorIndicative.single, note: `Starting figures: ${inr.implants[0].label} with ${inr.crowns[0].label} at ${site.providers.artemisName}; Osstem implant with screw-retained PFM crown at ${site.providers.kapoorShort}.`, extra: hasSingle },
     { label: "Multiple implants", id: "multiple-implants", price: null, note: "The number and type of implants and restorations covered are confirmed in your quotation." },
     { label: "All-on-4", id: "all-on-4-6", price: indicative.allOn4, note: "Per arch." },
-    { label: "All-on-6", id: "all-on-4-6", price: from(inr.allOn6PerArch), note: "Per arch." },
+    { label: "All-on-6", id: "all-on-4-6", price: allOn6, note: "Per arch." },
     { label: "Full-mouth implants", id: "full-mouth", price: null, kapoor: kapoorIndicative.fullMouthImplants, note: "A range; what is included is confirmed in your quotation." },
     { label: "Full-mouth rehabilitation", id: "full-mouth", price: indicative.fullMouth, kapoor: kapoorIndicative.fullMouth, note: "A range, depending on the treatment plan confirmed in your quotation." },
     { label: "Veneers / cosmetic dentistry", id: "veneers", price: indicative.veneers, kapoor: kapoorIndicative.veneers, kapoorUnit: "per tooth", note: `${site.providers.artemisName}: for 6 veneers (canine to canine). ${site.providers.kapoorShort}: per tooth.` },
   ];
-  const graft = from(inr.boneGraft);
   const notes = [
     "Whether consultation and imaging are included is confirmed in your quotation.",
     "The number and type of implants and restorations covered are confirmed in your quotation.",
     "Implant brand and crown material are shown where listed above.",
     "Temporary and final teeth are listed separately in your quotation.",
-    `Bone grafting, if required, is additional${graft ? `: ${graft} per graft at ${site.providers.artemisName}, ${kapoorIndicative.boneGraft} at ${site.providers.kapoorShort}` : ""}.`,
+    `Bone grafting, if required, is additional${ratesReady ? ": approximately A$200 onwards per graft" : ""}.`,
     "Travel and accommodation are separate.",
     "Figures on this page are estimates, not a confirmed quote.",
     rateNote ?? "Prices are provided in AUD in your personal quotation.",

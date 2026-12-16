@@ -27,7 +27,7 @@ export function Footer() {
             <a href={`mailto:${c.email}`} className="btn-secondary min-w-0 break-all">{c.email}</a>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-8 pt-6 lg:grid-cols-[2fr_1fr_1fr_1.5fr]">
+        <div className="grid grid-cols-2 gap-8 pt-6 lg:grid-cols-[2fr_1fr_1fr]">
           <div className="col-span-2 lg:col-span-1">
             <Logo className="w-[220px]" sizes="220px" />
             <p className="mt-4 font-bold text-ink">{site.brand.name}</p>
@@ -36,7 +36,6 @@ export function Footer() {
           </div>
           <nav aria-label="Footer"><p className={head}>Explore</p><ul>{list(explore)}</ul></nav>
           <nav aria-label="Legal"><p className={head}>Legal</p><ul>{list(legal)}<li><CookieSettingsButton /></li></ul></nav>
-          <address className="col-span-2 not-italic lg:col-span-1"><p className={head}>Perth office</p><p className="max-w-[32ch]">{c.address}</p></address>
         </div>
         <p className="mt-6 border-t border-line pt-6 text-sm">
           Panacea Medcare coordinates enquiries and access to providers but does not independently diagnose or prescribe dental treatment.

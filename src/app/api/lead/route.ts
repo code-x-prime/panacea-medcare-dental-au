@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 import { validateForm, MAX_FILE_BYTES } from "@/lib/leadSchema";
 import { fileStore, type LeadRecord } from "@/lib/leadStore";
 import { sendMail } from "@/lib/mail";
+import { uploadToR2 } from "@/lib/r2";
+import { leadEmail } from "@/lib/leadEmail";
 import { rateLimited } from "@/lib/rateLimit";
 import { providerOptions, treatmentOptions } from "@/data/options";
 
@@ -63,17 +65,36 @@ export async function POST(request: Request) {
     uploadFile: upload?.name,
   };
 
+  // The document also goes to R2. A failure there is not fatal: the file is still attached to the email.
+  let link: string | null = null;
+  if (upload && file) {
+    link = await uploadToR2(`dental-leads/${id}/${randomUUID()}.${MAGIC[file.type].ext}`, upload.bytes, file.type)
+      .catch(() => (console.error(`[lead ${id}] document upload failed`), null));
+  }
+
   // Succeed if the lead is kept in at least one place. Never log lead content.
   const stored = await fileStore.save(record, upload).then(() => true, () => (console.error(`[lead ${id}] storage failed`), false));
+  const c = record.contact;
+  const yesNo = (v: boolean) => (v ? "Yes" : "No");
+  const email = leadEmail({
+    title: lead.callback ? "New callback request" : lead.variant === "quote" ? "New quote comparison request" : "New dental assessment enquiry",
+    reference: id.slice(0, 8),
+    sections: [
+      { heading: "Contact", rows: [["Name", c.name], ["Phone", c.phone], ["Email", c.email], ["State / postcode", `${record.state} ${c.postcode}`], ["Preferred contact", c.contactMethod], ["Preferred time", c.contactTime]] },
+      { heading: "Treatment", rows: [["Treatment", record.treatment], ["Provider", record.provider], ["Timeframe", c.timeframe], ["Australian quote", record.hasQuote === "yes" ? "Yes" : "No"], ["Description", c.description]] },
+      { heading: "Consent", rows: [["Respond to enquiry", "Yes"], ["Share with provider", yesNo(record.consent.shareWithProvider)], ["Marketing", yesNo(record.consent.marketing)]] },
+      { heading: "Source", rows: [["Campaign", record.sourceCampaign], ["Received", new Date(record.createdAt).toLocaleString("en-AU", { timeZone: "Australia/Perth" }) + " (Perth)"]] },
+    ],
+    file: upload && { name: upload.name, link },
+  });
   const mailed = await sendMail({
     subject: `New dental enquiry (${record.state}) ${id.slice(0, 8)}`,
     replyTo: lead.email,
-    text: Object.entries({ ...record.contact, ...record, contact: undefined, attribution: JSON.stringify(attribution), consent: JSON.stringify(record.consent) })
-      .filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n"),
+    ...email,
     attachment: upload && { filename: upload.name, content: upload.bytes },
   }).catch(() => (console.error(`[lead ${id}] email failed`), false));
 
-  if (!mailed) console.warn(`[lead ${id}] not emailed. Set RESEND_API_KEY or SMTP_* plus LEAD_FROM_EMAIL.`);
+  if (!mailed) console.warn(`[lead ${id}] not emailed. Set RESEND_API_KEY or SMTP_* plus FROM_EMAIL.`);
   if (!stored && !mailed) return fail(500, "We could not receive your enquiry. Please call or WhatsApp us.");
   return Response.json({ ok: true });
 }

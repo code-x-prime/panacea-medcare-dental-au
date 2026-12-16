@@ -21,7 +21,6 @@ export const site = {
     whatsappNumber: "61474557062",
     whatsappMessage: "Hello Stella, I would like to ask about dental treatment options in India.",
     email: "care@panaceamedcare.com",
-    address: "12, Bergala Drive, Ellenbrook, WA-6069, Perth, Australia",
     hours: "Morning 10:00 AM to 6:00 PM",
     timezoneLabel: "Perth time", // TODO(client): confirm the hours are Perth time
     responseMinutes: 60,

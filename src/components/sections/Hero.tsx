@@ -1,6 +1,6 @@
 /*
- * 02 Hero. Editorial composition that fits one desktop screen: one
- * dominant Artemis image and a Kapoor arch stepping out of it. Stella's profile belongs to section 03.
+ * 02 Hero. Editorial composition that fits one desktop screen: two
+ * Artemis photos of equal size side by side. Stella's profile belongs to section 03.
  */
 import Image from "next/image";
 import { ArrowRight, Check, Phone } from "lucide-react";
@@ -14,23 +14,14 @@ const points = ["Personal contact in Australia", "Two dental provider options to
 const delay = (s: number) => ({ animationDelay: `${s}s` });
 const cta = "group w-full sm:w-auto lg:!min-h-12 lg:!px-5 lg:!text-[0.8125rem]";
 
-function Caption({ n, children, className = "" }: { n: string; children: React.ReactNode; className?: string }) {
-  return (
-    <figcaption className={`mt-2.5 flex items-baseline gap-2 text-xs font-bold leading-tight text-ink sm:text-sm ${className}`}>
-      <span aria-hidden className={"font-extrabold tabular-nums text-brand-teal"}>{n}</span>
-      {children}
-    </figcaption>
-  );
-}
-
 export function Hero() {
   const c = site.coordinator;
-  const artemis = media.artemisReception;
-  const kapoor = media.kapoorCorridor;
+  const artemis = media.artemisTwo;
+  const building = media.artemisBuilding;
   return (
     <section id="hero" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-surface-alt lg:flex lg:h-[calc(100svh-9.5rem)] lg:max-h-[52rem] lg:min-h-[33rem] lg:flex-col">
       {/* On desktop the hero fills exactly one screen: type scales with height, photos take what is left. */}
-      <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-y-8 pb-6 pt-6 md:pt-6 lg:min-h-0 lg:flex-1 lg:grid-cols-[7fr_5fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-x-10 lg:py-[clamp(1rem,3vh,2.5rem)]">
+      <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-y-8 pb-6 pt-6 md:pt-6 lg:min-h-0 lg:flex-1 lg:grid-cols-[14fr_11fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-x-8 lg:py-[clamp(1rem,3vh,2.5rem)]">
         <div className="lg:self-center">
           <p className="animate-rise text-[0.6875rem] font-bold uppercase leading-relaxed tracking-[0.16em] text-brand-teal sm:text-xs sm:tracking-[0.18em]">
             DENTAL CARE IN INDIA · PERSONAL SUPPORT IN AUSTRALIA
@@ -52,20 +43,19 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-xl pb-9 lg:h-full lg:min-h-0 lg:max-w-none lg:pb-0">
-          <figure className="ml-[16%] lg:absolute lg:bottom-8 lg:left-[18%] lg:right-0 lg:top-0 lg:ml-0 lg:flex lg:flex-col">
-            <div className="animate-unveil relative aspect-[4/3] overflow-hidden rounded-3xl rounded-tl-[6rem] bg-teal-100 shadow-lift md:rounded-tl-[9rem] lg:aspect-auto lg:min-h-0 lg:flex-1">
-              <Image src={artemis.src} alt={artemis.alt} fill priority placeholder="blur" sizes="(min-width: 1024px) 460px, 84vw" className="object-cover" />
-            </div>
-            <Caption n="01" className="justify-end text-right">Artemis Hospitals, Gurugram</Caption>
-          </figure>
-
-          <figure className="absolute bottom-0 left-0 w-[34%] max-w-60 lg:flex lg:h-[66%] lg:w-[40%] lg:flex-col">
-            <div style={delay(0.35)} className="animate-unveil arch relative aspect-[3/4.3] overflow-hidden border-4 border-surface-alt bg-teal-100 shadow-lift md:border-8 lg:aspect-auto lg:min-h-0 lg:flex-1">
-              <Image src={kapoor.src} alt={kapoor.alt} fill priority placeholder="blur" sizes="(min-width: 1024px) 240px, 34vw" className="object-cover" />
-            </div>
-            <Caption n="02">{site.providers.kapoorShort}</Caption>
-          </figure>
+        {/* Two photos of identical size and shape. */}
+        <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-3 sm:gap-4 lg:h-full lg:min-h-0 lg:max-w-none lg:grid-rows-[minmax(0,1fr)]">
+          {[
+            { photo: artemis, caption: "Dental department", focus: "object-[45%_40%]" },
+            { photo: building, caption: "Artemis Hospitals, Gurugram, NCR", focus: "object-[67%_50%]" },
+          ].map(({ photo, caption, focus }, i) => (
+            <figure key={caption} className="relative pb-4 lg:flex lg:min-h-0 lg:flex-col">
+              <div style={delay(i * 0.2)} className="animate-unveil zoom arch relative aspect-[3/4.3] overflow-hidden border-4 border-surface bg-teal-100 shadow-lift sm:border-[6px] lg:aspect-auto lg:min-h-0 lg:flex-1">
+                <Image src={photo.src} alt={photo.alt} fill priority quality={90} placeholder="blur" sizes="(min-width: 1024px) 700px, 100vw" className={`object-cover ${focus}`} />
+              </div>
+              <figcaption className="absolute inset-x-2 bottom-0 mx-auto flex w-fit items-center rounded-full border border-line bg-surface px-3 py-2 text-center text-[0.6875rem] font-bold leading-tight text-ink shadow-soft sm:px-5 sm:text-sm">{caption}</figcaption>
+            </figure>
+          ))}
         </div>
       </div>
 

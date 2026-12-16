@@ -4,7 +4,7 @@ import type { TreatmentId } from "./options";
 export const treatments: { id: TreatmentId; title: string; text: string; cta: string; image: MediaId; priceKey?: string }[] = [
   { id: "single-implant", title: "Dental Implants", cta: "EXPLORE DENTAL IMPLANTS", image: "artemisRoom", priceKey: "single",
     text: "For patients exploring replacement of one or more missing teeth. The treating dentist will assess bone support, gum health and other clinical factors before recommending treatment." },
-  { id: "all-on-4-6", title: "All-on-4 / All-on-6", cta: "EXPLORE FULL-ARCH TREATMENT", image: "kapoorCorridor", priceKey: "allOn4",
+  { id: "all-on-4-6", title: "All-on-4 / All-on-6", cta: "EXPLORE FULL-ARCH TREATMENT", image: "kapoorOpenClinic", priceKey: "allOn4",
     text: "For patients considering full-arch tooth replacement. Treatment suitability, implant numbers, temporary teeth and final restorations depend on individual assessment." },
   { id: "full-mouth", title: "Full-Mouth Rehabilitation", cta: "EXPLORE MY OPTIONS", image: "artemisReception", priceKey: "fullMouth",
     text: "For patients who may require a coordinated treatment plan involving multiple teeth, restorations or other dental procedures." },
