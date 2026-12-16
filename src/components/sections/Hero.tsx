@@ -1,6 +1,6 @@
 /*
  * 02 Hero. Editorial composition that fits one desktop screen: one
- * photo for each provider, equal size, side by side. Stella's profile belongs to section 03.
+ * photo for each provider, equal size, stacked. Stella's profile belongs to section 03.
  */
 import Image from "next/image";
 import { ArrowRight, Check, Phone } from "lucide-react";
@@ -43,17 +43,15 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Two photos of identical size and shape. */}
-        <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-3 sm:gap-4 lg:h-full lg:min-h-0 lg:max-w-none lg:grid-rows-[minmax(0,1fr)]">
+        {/* Two wide frames of identical size, stacked, so neither landscape photo is cut off. */}
+        <div className="mx-auto grid w-full max-w-xl gap-3 sm:gap-4 lg:h-full lg:min-h-0 lg:max-w-none lg:grid-rows-[repeat(2,minmax(0,1fr))]">
           {[
-            { photo: building, caption: "Artemis Hospitals, Gurugram, NCR", focus: "object-[67%_50%]" },
-            { photo: clinic, caption: site.providers.kapoorShort, focus: "object-[66%_50%]" },
-          ].map(({ photo, caption, focus }, i) => (
-            <figure key={caption} className="relative pb-4 lg:flex lg:min-h-0 lg:flex-col">
-              <div style={delay(i * 0.2)} className="animate-unveil zoom arch relative aspect-[3/4.3] overflow-hidden border-4 border-surface bg-teal-100 shadow-lift sm:border-[6px] lg:aspect-auto lg:min-h-0 lg:flex-1">
-                <Image src={photo.src} alt={photo.alt} fill priority quality={90} placeholder="blur" sizes="(min-width: 1024px) 700px, 100vw" className={`object-cover ${focus}`} />
-              </div>
-              <figcaption className="absolute inset-x-2 bottom-0 mx-auto flex w-fit items-center rounded-full border border-line bg-surface px-3 py-2 text-center text-[0.6875rem] font-bold leading-tight text-ink shadow-soft sm:px-5 sm:text-sm">{caption}</figcaption>
+            { photo: building, caption: "Artemis Hospitals, Gurugram, NCR", focus: "object-[50%_28%]", shape: "rounded-tr-[4.5rem]" },
+            { photo: clinic, caption: site.providers.kapoorName, focus: "object-[50%_42%]", shape: "rounded-bl-[4.5rem]" },
+          ].map(({ photo, caption, focus, shape }, i) => (
+            <figure key={caption} style={delay(i * 0.2)} className={`animate-unveil zoom relative aspect-[16/10] overflow-hidden rounded-3xl border-4 border-surface bg-teal-100 lg:aspect-auto lg:min-h-0 ${shape}`}>
+              <Image src={photo.src} alt={photo.alt} fill priority quality={90} placeholder="blur" sizes="(min-width: 1024px) 700px, 100vw" className={`object-cover ${focus}`} />
+              <figcaption className={`absolute bottom-3 max-w-[85%] rounded-full bg-surface px-4 py-2 text-[0.6875rem] font-bold leading-tight text-ink shadow-soft sm:text-[0.8125rem] ${i ? "right-3" : "left-3"}`}>{caption}</figcaption>
             </figure>
           ))}
         </div>
