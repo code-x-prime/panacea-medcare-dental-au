@@ -16,8 +16,8 @@ const cta = "group w-full sm:w-auto lg:!min-h-12 lg:!px-5 lg:!text-[0.8125rem]";
 
 export function Hero() {
   const c = site.coordinator;
-  const rashi = media.kapoorConsult;
-  const team = media.artemisTwo;
+  const clinic = media.kapoorTreatment;
+  const building = media.artemisBuilding;
   return (
     <section id="hero" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-surface-alt lg:flex lg:h-[calc(100svh-9.5rem)] lg:max-h-[52rem] lg:min-h-[33rem] lg:flex-col">
       {/* On desktop the hero fills exactly one screen: type scales with height, photos take what is left. */}
@@ -46,8 +46,8 @@ export function Hero() {
         {/* Two photos of identical size and shape. */}
         <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-3 sm:gap-4 lg:h-full lg:min-h-0 lg:max-w-none lg:grid-rows-[minmax(0,1fr)]">
           {[
-            { photo: team, caption: "Dental department, Artemis Hospitals", focus: "object-[45%_40%]" },
-            { photo: rashi, caption: `${site.providers.kapoorDentist}, ${site.providers.kapoorShort}`, focus: "object-[55%_40%]" },
+            { photo: building, caption: "Artemis Hospitals, Gurugram, NCR", focus: "object-[67%_50%]" },
+            { photo: clinic, caption: site.providers.kapoorShort, focus: "object-[66%_50%]" },
           ].map(({ photo, caption, focus }, i) => (
             <figure key={caption} className="relative pb-4 lg:flex lg:min-h-0 lg:flex-col">
               <div style={delay(i * 0.2)} className="animate-unveil zoom arch relative aspect-[3/4.3] overflow-hidden border-4 border-surface bg-teal-100 shadow-lift sm:border-[6px] lg:aspect-auto lg:min-h-0 lg:flex-1">

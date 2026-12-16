@@ -23,6 +23,7 @@ import tanya from "../../public/images/kapoor/dr-tanya-dhawan.webp";
 import anu from "../../public/images/kapoor/dr-anu-rathi.webp";
 import jitender from "../../public/images/kapoor/dr-jitender-khanna.webp";
 import renu from "../../public/images/kapoor/dr-renu-garg.webp";
+import kapoorTreatment from "../../public/images/kapoor/kapoor-treatment-in-progress.webp";
 import artemisBuilding from "../../public/images/artemis/artemis-building.webp";
 
 import artemisLobby from "../../public/images/artemis/artemis-lobby.webp";
@@ -37,6 +38,8 @@ export const media = {
   kapoorChairs: { src: kapoorChairs, alt: "Two dental chairs separated by a glass screen at Kapoor's Safe Hands Dental" },
   kapoorSmileWall: { src: kapoorSmileWall, alt: "Wall with smile photographs and a patient welcome sign at Kapoor's Safe Hands Dental" },
   artemisLobby: { src: artemisLobby, alt: "Reception lobby at Artemis Hospitals, Gurugram, NCR" },
+  // Patient face blurred in the file itself.
+  kapoorTreatment: { src: kapoorTreatment, alt: "Treatment in progress at Kapoor's Safe Hands Dental" },
   artemisBuilding: { src: artemisBuilding, alt: "Artemis Hospitals building, Gurugram, NCR" },
   artemisReception: { src: artemisReception, alt: "Reception desk at Artemis Hospitals, Gurugram, NCR" },
   artemisTeamDesk: { src: artemisTeamDesk, alt: "Two clinicians in the dental department at Artemis Hospitals" },

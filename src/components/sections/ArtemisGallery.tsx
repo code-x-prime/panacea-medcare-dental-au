@@ -10,7 +10,7 @@ const Lightbox = dynamic(() => import("@/components/ui/Lightbox"), { ssr: false 
 // Four different views. The examination photo is left out here because the patient is identifiable.
 const shots: { id: MediaId; caption: string; area: string; sizes: string }[] = [
   { id: "artemisReception", caption: "Artemis Hospitals reception", area: "w-full shrink-0 aspect-[4/3] md:col-span-7 md:row-span-2 md:aspect-auto rounded-3xl lg:rounded-tr-[9rem]", sizes: "(min-width: 768px) 58vw, 100vw" },
-  { id: "artemisBuilding", caption: "Artemis Hospitals, Gurugram, NCR", area: "aspect-[4/3] md:col-span-5 md:aspect-auto rounded-2xl", sizes: "(min-width: 768px) 42vw, 66vw" },
+  { id: "artemisTwo", caption: "Dental department", area: "aspect-[4/3] md:col-span-5 md:aspect-auto rounded-2xl", sizes: "(min-width: 768px) 42vw, 66vw" },
   { id: "artemisRoom", caption: "Treatment room", area: "aspect-[4/3] md:col-span-2 md:aspect-auto rounded-2xl", sizes: "(min-width: 768px) 17vw, 66vw" },
   { id: "artemisTeamDesk", caption: "Dental chair and desk", area: "aspect-[4/3] md:col-span-3 md:aspect-auto rounded-2xl", sizes: "(min-width: 768px) 25vw, 66vw" },
 ];
