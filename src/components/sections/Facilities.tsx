@@ -7,11 +7,15 @@ import { artemisProfile } from "@/data/providers";
 import { Reveal } from "@/components/motion";
 import { FacilityTour, type Shot } from "./FacilityTour";
 
+// Six equal frames, three to a row.
+const tile = { cell: "md:col-span-4", frame: "aspect-[4/3] rounded-2xl" };
 const artemis: Shot[] = [
-  { id: "artemisReception", caption: "Reception", cell: "col-span-2 md:col-span-12", frame: "aspect-[4/3] md:aspect-[21/9] rounded-3xl md:rounded-tl-[10rem]" },
-  { id: "artemisTwo", caption: "Dental treatment room", cell: "md:col-span-5", frame: "aspect-square md:aspect-[5/4] rounded-2xl" },
-  { id: "artemisTeamDesk", caption: "Dental chair and desk", cell: "md:col-span-4", frame: "aspect-square md:aspect-[4/4] rounded-2xl" },
-  { id: "artemisRoom", caption: "Treatment room entrance", cell: "col-span-2 md:col-span-3", frame: "aspect-[4/3] md:aspect-[3/4] rounded-2xl" },
+  { id: "artemisBuilding", caption: "Hospital building", ...tile },
+  { id: "artemisReception", caption: "Reception", ...tile },
+  { id: "artemisLobby", caption: "Main lobby", ...tile },
+  { id: "artemisTwo", caption: "Dental treatment room", ...tile },
+  { id: "artemisTeamDesk", caption: "Dental chair and desk", ...tile },
+  { id: "artemisRoom", caption: "Treatment room entrance", ...tile, focus: "object-[50%_25%]" },
 ];
 
 const kapoor: Shot[] = [
