@@ -17,6 +17,12 @@ const noteIcons: Record<string, IconName> = {
 };
 const route = ["Australia", "India", "Treatment", "Recovery", "Follow-up"];
 
+// The frame has the case manager photo's own shape, so it is never cropped; multiply tints its plain white backdrop.
+const team = [
+  { id: "stella", place: "Australia", role: "International Patient Coordinator", crop: "object-[50%_25%]" },
+  { id: "caseManager", place: "India", role: "Indian Case Manager", crop: "mix-blend-multiply" },
+] as const;
+
 function Photo({ id, caption, className, sizes }: { id: MediaId; caption: string; className: string; sizes: string }) {
   return (
     <figure>
@@ -65,7 +71,19 @@ export function Aftercare() {
             <h2 id="aftercare-title" className="mt-4 !text-[clamp(1.625rem,1.6vw+1.1rem,2.375rem)] !font-extrabold !leading-[1.08] !tracking-[-0.04em]">From Australia to India, <span className="text-brand-teal">With Support at Every Step</span></h2>
             <p className="mt-5 text-muted md:text-[1.0625rem]">Planning dental treatment overseas involves more than choosing a provider. Explore the travel, treatment and aftercare considerations involved, with personal assistance from our Australian Patient Coordinator.</p>
           </Reveal>
-          <Photo id="dentalInstruments" caption="Planning your dental treatment" sizes="(min-width: 1024px) 700px, 100vw" className="aspect-[4/3] rounded-3xl rounded-tl-[6rem] md:aspect-[16/10] md:rounded-tl-[10rem]" />
+          <ul className="mx-auto grid w-full max-w-xl grid-cols-2 gap-3 md:gap-5">
+            {team.map(({ id, place, role, crop }) => (
+              <li key={id} className="flex">
+                <Reveal className="flex w-full flex-col items-center rounded-3xl border border-line bg-gradient-to-b from-teal-100 from-0% via-surface via-60% to-surface px-3 pb-5 pt-5 text-center shadow-soft md:px-5 md:pb-7 md:pt-8">
+                  <div className="relative isolate aspect-[207/266] w-full max-w-[14rem] overflow-hidden rounded-2xl bg-teal-100 shadow-soft ring-4 ring-white">
+                    <Image src={media[id].src} alt={media[id].alt} fill sizes="(min-width: 768px) 224px, 40vw" placeholder="blur" className={`object-cover ${crop}`} />
+                  </div>
+                  <p className={`${small} mt-4 text-brand-teal md:mt-6`}>{place}</p>
+                  <p className="mt-1.5 text-sm font-extrabold leading-snug tracking-tight text-ink md:text-lg">{role}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* The route: vertical on small screens, horizontal from md. */}
@@ -99,7 +117,7 @@ export function Aftercare() {
 
       <div className="on-dark section bg-band text-white">
         <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-6 md:grid-cols-[5fr_6fr] lg:gap-12">
-          <Photo id="dentalChair" caption="Representative image of a dental treatment room" sizes="(min-width: 768px) 560px, 100vw" className="aspect-[4/3] w-full rounded-3xl" />
+          <Photo id="kapoorRooms" caption="Treatment room, Kapoor's Safe Hands Dental" sizes="(min-width: 768px) 460px, 100vw" className="mx-auto aspect-[3/4] w-full max-w-md rounded-3xl" />
           <Reveal>
             <Title dark n="02" label="Gurugram, Delhi NCR, India">Arriving in India</Title>
             <p className="mt-4 text-teal-100">Prepare for your visit to Gurugram, Delhi NCR. Settle these questions before you book.</p>

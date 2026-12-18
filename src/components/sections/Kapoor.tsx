@@ -58,7 +58,6 @@ export function KapoorProfile() {
               </div>
             ))}
           </Reveal>
-          <p className="mt-3 text-sm text-muted">The clinic&apos;s profile names Straumann and Nobel implants and VITA ceramics, while its rate list quotes an Osstem implant. The brand and material for your case are confirmed in your quotation.</p>
           {videos.map((v, i) => <Video key={v} src={v} poster={media.kapoorCorridor.src.src} label={`Watch clinic video ${i + 1}`} />)}
         </KapoorGallery>
       </div>
