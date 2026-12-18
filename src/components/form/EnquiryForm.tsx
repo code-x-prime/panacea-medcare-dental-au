@@ -68,7 +68,10 @@ export function EnquiryForm({ variant }: { variant: Variant }) {
       e.preventDefault();
       const params = new URL(a.href).searchParams;
       prefill(params.get("provider"), params.get("treatment"), params.get("callback") === "1");
-      document.getElementById(full ? "enquiry" : "quote")?.scrollIntoView();
+      // On phones the intro above the form can fill more than a screen, so then go to the form itself.
+      const section = document.getElementById(full ? "enquiry" : "quote");
+      const gap = ref.current.getBoundingClientRect().top - (section?.getBoundingClientRect().top ?? 0);
+      (gap > window.innerHeight * 0.6 ? ref.current : section)?.scrollIntoView();
       ref.current.focus({ preventScroll: true });
     };
     document.addEventListener("click", onClick);
@@ -150,7 +153,7 @@ export function EnquiryForm({ variant }: { variant: Variant }) {
 
   return (
     <div className="@container">
-    <form ref={ref} onSubmit={submit} noValidate tabIndex={-1} data-lead-form aria-label={full ? "Dental assessment enquiry" : "Existing dental quote enquiry"} className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4 text-ink @lg:grid-cols-2">
+    <form ref={ref} onSubmit={submit} noValidate tabIndex={-1} data-lead-form aria-label={full ? "Dental assessment enquiry" : "Existing dental quote enquiry"} className="mt-6 scroll-mt-24 grid grid-cols-[minmax(0,1fr)] gap-4 text-ink @lg:grid-cols-2">
       <input type="hidden" name="variant" value={variant} />
       {callback && <input type="hidden" name="callback" value="1" />}
       <div aria-hidden="true" className="absolute -left-[9999px]">
