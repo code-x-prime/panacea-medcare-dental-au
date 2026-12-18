@@ -46,12 +46,15 @@ export function Hero() {
         {/* Two wide frames of identical size, stacked, so neither landscape photo is cut off. */}
         <div className="mx-auto grid w-full max-w-xl gap-3 sm:gap-4 lg:h-full lg:min-h-0 lg:max-w-none lg:grid-rows-[repeat(2,minmax(0,1fr))]">
           {[
-            { photo: building, caption: "Artemis Hospitals, Gurugram, NCR", focus: "object-[50%_28%]", shape: "rounded-tr-[4.5rem]" },
+            { photo: building, caption: "Artemis Hospitals, Gurugram, Delhi NCR", focus: "object-[50%_28%]", shape: "rounded-tr-[4.5rem]" },
             { photo: clinic, caption: site.providers.kapoorName, focus: "object-[50%_42%]", shape: "rounded-bl-[4.5rem]" },
           ].map(({ photo, caption, focus, shape }, i) => (
-            <figure key={caption} style={delay(i * 0.2)} className={`animate-unveil zoom relative aspect-[16/10] overflow-hidden rounded-3xl border-4 border-surface bg-teal-100 lg:aspect-auto lg:min-h-0 ${shape}`}>
-              <Image src={photo.src} alt={photo.alt} fill priority quality={90} placeholder="blur" sizes="(min-width: 1024px) 700px, 100vw" className={`object-cover ${focus}`} />
-              <figcaption className={`absolute bottom-3 max-w-[85%] rounded-full bg-surface px-4 py-2 text-[0.6875rem] font-bold leading-tight text-ink shadow-soft sm:text-[0.8125rem] ${i ? "right-3" : "left-3"}`}>{caption}</figcaption>
+            <figure key={caption} className="lg:flex lg:min-h-0 lg:flex-col">
+              <div style={delay(i * 0.2)} className={`animate-unveil zoom relative aspect-[16/10] overflow-hidden rounded-3xl border-4 border-surface bg-teal-100 lg:aspect-auto lg:min-h-0 lg:flex-1 ${shape}`}>
+                <Image src={photo.src} alt={photo.alt} fill priority quality={90} placeholder="blur" sizes="(min-width: 1024px) 700px, 100vw" className={`object-cover ${focus}`} />
+              </div>
+              {/* The name sits under the photo so nothing covers the picture. */}
+              <figcaption className="mt-1.5 text-center text-xs font-bold leading-tight text-ink sm:text-[0.8125rem]">{caption}</figcaption>
             </figure>
           ))}
         </div>

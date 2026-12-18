@@ -87,7 +87,8 @@ function Price({ value, perArch, dark = false }: { value: string | null; perArch
   if (!value) return null;
   return (
     <p className={`text-sm ${dark ? "text-teal-100" : "text-muted"}`}>
-      Indicative at Artemis Hospitals{perArch ? " (per arch)" : ""}: <strong className={`block text-xl tabular-nums ${dark ? "text-white" : "text-ink"}`}>{value}</strong>
+      <strong className={`block text-xl tabular-nums ${dark ? "text-white" : "text-ink"}`}>{value}</strong>
+      {perArch && <span className="block">per arch</span>}
       <a href="#pricing" className="inline-flex min-h-11 items-center underline">Conditions</a>
     </p>
   );
@@ -184,7 +185,7 @@ export function Treatments() {
           <Explore id="full-mouth" name={fullMouth.title} />
         </Reveal>
 
-        <p className="mt-6 text-center text-sm text-muted"><strong className="text-ink">Please note:</strong> not all procedures can be completed in one trip. Some implant treatments need healing periods, staged procedures and a second visit.</p>
+        <p className="mt-6 text-center text-sm text-muted"><strong className="text-ink">Please note:</strong> Not all procedures can be completed in one trip. Some implant treatments need healing periods, staged procedures and a second visit.</p>
       </div>
     </section>
   );

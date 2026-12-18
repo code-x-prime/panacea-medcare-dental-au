@@ -41,3 +41,13 @@ export const kapoorPriceList = kapoorRates.map((g) => ({
 
 /** Client asked for A$10,500 to be shown, in place of the converted figure for All-on-6. */
 export const allOn6 = ratesReady ? "from A$10,500" : null;
+
+/** One figure per treatment for the pricing table: the higher of the two providers, shown as "from". */
+export const tablePrice = {
+  single: from(Math.max(inr.implants[0].amount + inr.crowns[0].amount, kapoorInr.implant + kapoorInr.implantCrown)),
+  allOn4: indicative.allOn4,
+  allOn6,
+  fullMouthImplants: from(kapoorInr.fullMouthImplants[0]),
+  fullMouth: ratesReady ? "from A$6,000" : null, // lower end of the higher client-set range
+  veneers: from(Math.max(inr.veneers6, kapoorInr.veneerPerTooth * 6)),
+};

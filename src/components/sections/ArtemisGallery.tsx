@@ -7,10 +7,12 @@ import { media, type MediaId } from "@/data/media";
 
 const Lightbox = dynamic(() => import("@/components/ui/Lightbox"), { ssr: false });
 
-// Four different views. The examination photo is left out here because the patient is identifiable.
+// Order matters: the grid fills row by row (building + department, then reception + two rooms).
+// The examination photo is left out here because the patient is identifiable.
 const shots: { id: MediaId; caption: string; area: string; sizes: string }[] = [
-  { id: "artemisReception", caption: "Artemis Hospitals reception", area: "w-full shrink-0 aspect-[4/3] md:col-span-7 md:row-span-2 md:aspect-auto rounded-3xl lg:rounded-tr-[9rem]", sizes: "(min-width: 768px) 58vw, 100vw" },
+  { id: "artemisBuilding", caption: "Artemis Hospitals, Gurugram, Delhi NCR", area: "w-full shrink-0 aspect-[4/3] md:col-span-7 md:aspect-auto rounded-3xl", sizes: "(min-width: 768px) 58vw, 100vw" },
   { id: "artemisTwo", caption: "Dental department", area: "aspect-[4/3] md:col-span-5 md:aspect-auto rounded-2xl", sizes: "(min-width: 768px) 42vw, 66vw" },
+  { id: "artemisReception", caption: "Artemis Hospitals reception", area: "aspect-[4/3] md:col-span-7 md:aspect-auto rounded-2xl", sizes: "(min-width: 768px) 58vw, 66vw" },
   { id: "artemisRoom", caption: "Treatment room", area: "aspect-[4/3] md:col-span-2 md:aspect-auto rounded-2xl", sizes: "(min-width: 768px) 17vw, 66vw" },
   { id: "artemisTeamDesk", caption: "Dental chair and desk", area: "aspect-[4/3] md:col-span-3 md:aspect-auto rounded-2xl", sizes: "(min-width: 768px) 25vw, 66vw" },
 ];
@@ -26,7 +28,7 @@ export function ArtemisGallery() {
     <button key={s.id} type="button" onClick={() => setOpen(i)} className={`zoom relative block cursor-pointer overflow-hidden bg-teal-100 shadow-soft ${s.area} ${i ? "w-[72%] shrink-0 snap-start sm:w-[45%] md:w-auto" : ""}`}>
       {i === 0 ? (
         <m.span style={{ y }} className="absolute inset-x-0 -inset-y-4 block">
-          <Image src={media[s.id].src} alt={media[s.id].alt} fill sizes={s.sizes} placeholder="blur" className="object-cover" />
+          <Image src={media[s.id].src} alt={media[s.id].alt} fill sizes={s.sizes} placeholder="blur" className="object-cover object-[50%_20%]" />
         </m.span>
       ) : (
         <Image src={media[s.id].src} alt={media[s.id].alt} fill sizes={s.sizes} placeholder="blur" className="object-cover" />

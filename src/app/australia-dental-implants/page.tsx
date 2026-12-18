@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   alternates: { canonical: site.pagePath },
   openGraph: {
     title, description, url: site.pagePath, siteName: site.brand.name, locale: "en_AU", type: "website",
-    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "Reception desk at Artemis Hospitals, Gurugram, NCR" }],
+    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "Reception desk at Artemis Hospitals, Gurugram, Delhi NCR" }],
   },
 };
 

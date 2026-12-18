@@ -65,7 +65,7 @@ export function Aftercare() {
             <h2 id="aftercare-title" className="mt-4 !text-[clamp(1.625rem,1.6vw+1.1rem,2.375rem)] !font-extrabold !leading-[1.08] !tracking-[-0.04em]">From Australia to India, <span className="text-brand-teal">With Support at Every Step</span></h2>
             <p className="mt-5 text-muted md:text-[1.0625rem]">Planning dental treatment overseas involves more than choosing a provider. Explore the travel, treatment and aftercare considerations involved, with personal assistance from our Australian Patient Coordinator.</p>
           </Reveal>
-          <Photo id="artemisReception" caption="Reception, Artemis Hospitals, Gurugram, NCR" sizes="(min-width: 1024px) 700px, 100vw" className="aspect-[4/3] rounded-3xl rounded-tl-[6rem] md:aspect-[16/10] md:rounded-tl-[10rem]" />
+          <Photo id="dentalInstruments" caption="Planning your dental treatment" sizes="(min-width: 1024px) 700px, 100vw" className="aspect-[4/3] rounded-3xl rounded-tl-[6rem] md:aspect-[16/10] md:rounded-tl-[10rem]" />
         </div>
 
         {/* The route: vertical on small screens, horizontal from md. */}
@@ -99,10 +99,10 @@ export function Aftercare() {
 
       <div className="on-dark section bg-band text-white">
         <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-6 md:grid-cols-[5fr_6fr] lg:gap-12">
-          <Photo id="kapoorChairs" caption="Treatment area, Kapoor's Safe Hands Dental, Gurugram, NCR" sizes="(min-width: 768px) 460px, 100vw" className="mx-auto aspect-[4/5] w-full max-w-md rounded-b-3xl rounded-t-[999px]" />
+          <Photo id="dentalChair" caption="Representative image of a dental treatment room" sizes="(min-width: 768px) 560px, 100vw" className="aspect-[4/3] w-full rounded-3xl" />
           <Reveal>
-            <Title dark n="02" label="Gurugram, NCR, India">Arriving in India</Title>
-            <p className="mt-4 text-teal-100">Prepare for your visit to Gurugram, NCR. Settle these questions before you book.</p>
+            <Title dark n="02" label="Gurugram, Delhi NCR, India">Arriving in India</Title>
+            <p className="mt-4 text-teal-100">Prepare for your visit to Gurugram, Delhi NCR. Settle these questions before you book.</p>
             <Notes dark items={[
               ["Accommodation and transport", "Ask whether help with accommodation and local transport is available."],
               ["Contact during your stay", "Know who to contact at the provider and at Panacea Medcare before you travel."],
@@ -148,7 +148,7 @@ export function Aftercare() {
               </a>
               <p className="mt-1 text-sm text-muted">{site.coordinator.title}</p>
             </div>
-            <p className="flex items-start gap-3 border-l-4 border-brand-teal bg-surface-alt p-5 font-semibold"><Icon name="alert" size={32} />Keep access to appropriate dental care in Australia. Complications may need further appointments or costs.</p>
+            <p className="flex items-start gap-3 border-l-4 border-brand-teal bg-surface-alt p-5 font-semibold"><Icon name="alert" size={32} />Keep access to appropriate dental care in Australia.</p>
           </Reveal>
         </div>
 

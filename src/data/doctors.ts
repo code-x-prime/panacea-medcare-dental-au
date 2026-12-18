@@ -23,17 +23,17 @@ export type Doctor = {
 // Only supplied facts. Omit a field rather than writing a placeholder.
 export const doctors: Doctor[] = [
   {
-    provider: "artemis", name: "Dr. Anjana Satyajit", title: "Head – Dentistry", photo: "anjana", affiliation: "Artemis Hospitals, Gurugram, NCR",
+    provider: "artemis", name: "Dr. Anjana Satyajit", title: "Head – Dentistry", photo: "anjana", affiliation: "Artemis Hospitals, Gurugram, Delhi NCR",
     qualifications: "Alumnus of Maulana Azad Medical College, Delhi and Bellevue Hospital Centre, NYU",
     experience: "Practising dentistry for the past 20 years",
     areas: ["Dentistry"],
     role: "Leads a team of dental specialists",
-    details: [{ label: "Location", value: "Gurugram, NCR" }, { label: "Nationality", value: "Indian" }, { label: "Languages", value: "English, Hindi" }],
+    details: [{ label: "Location", value: "Gurugram, Delhi NCR" }, { label: "Nationality", value: "Indian" }, { label: "Languages", value: "English, Hindi" }],
     tagline: "Ensuring the highest quality standards of dental healthcare services.",
     confirmedForInternationalProgramme: false,
   },
   {
-    provider: "artemis", name: "Dr. Niharika Singh", title: "Classified Specialist Dentist", photo: "niharika", affiliation: "Artemis Hospitals, Gurugram, NCR",
+    provider: "artemis", name: "Dr. Niharika Singh", title: "Classified Specialist Dentist", photo: "niharika", affiliation: "Artemis Hospitals, Gurugram, Delhi NCR",
     qualifications: "BDS from BD Sharma University, Rohtak",
     experience: "12+ years of experience",
     areas: ["Crowns", "Curettage", "Denture fabrication", "Teeth whitening", "Implant prosthesis", "Cosmetic dentistry"],

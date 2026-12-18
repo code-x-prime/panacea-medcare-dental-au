@@ -1,16 +1,16 @@
 /*
- * 10 Pricing. One editorial ledger: treatment, each provider's indicative AUD figure, what it means.
+ * 10 Pricing. One editorial ledger: treatment, one indicative AUD starting figure, what it means.
  * Every amount comes from data/pricing.ts through lib/price.ts; nothing is typed in here.
  */
-import { site } from "@/config/site";
 import { inr } from "@/data/pricing";
 import type { TreatmentId } from "@/data/options";
-import { allOn6, indicative, kapoorIndicative, kapoorPriceList, rateNote, ratesReady, singleImplantMatrix } from "@/lib/price";
+import { kapoorPriceList, rateNote, ratesReady, singleImplantMatrix, tablePrice } from "@/lib/price";
 import { FormCta } from "@/components/ui/Cta";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 
 const estimate = "Request an individual estimate";
-const cols = "md:grid md:grid-cols-[3fr_3fr_3fr_4fr] md:gap-6";
+// Phones: treatment and price share a line, the note sits under them. From md: three columns.
+const cols = "grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 md:grid-cols-[4fr_3fr_5fr] md:gap-6";
 const small = "text-xs font-bold uppercase tracking-[0.14em] text-brand-teal";
 
 function Options() {
@@ -29,17 +29,15 @@ function Options() {
   );
 }
 
-type Row = { label: string; id: TreatmentId; price: string | null; kapoor?: string | null; kapoorUnit?: string; note: string; extra?: boolean };
+type Row = { label: string; id: TreatmentId; price: string | null; note: string; extra?: boolean };
 
-function Price({ provider, value, unit, row }: { provider: "artemis" | "kapoor"; value?: string | null; unit?: string; row: Row }) {
-  const name = provider === "artemis" ? site.providers.artemisName : site.providers.kapoorShort;
+function Price({ row }: { row: Row }) {
   return (
-    <div role="cell" className="mt-3 md:mt-0">
-      <p className="text-xs font-bold text-muted md:sr-only">{name}</p>
-      {value ? (
-        <p className="text-xl font-extrabold tabular-nums tracking-tight text-ink md:text-2xl">{value}{unit && <span className="block text-xs font-bold tracking-normal text-muted">{unit}</span>}</p>
+    <div role="cell" className="max-w-[9.5rem] text-right md:max-w-none md:text-left">
+      {row.price ? (
+        <p className="text-lg font-extrabold tabular-nums tracking-tight text-brand-teal md:text-2xl md:text-ink">{row.price}</p>
       ) : (
-        <FormCta provider={provider} treatment={row.id} event="quote_request" className="link">{estimate}<span className="sr-only">: {row.label} at {name}</span></FormCta>
+        <FormCta treatment={row.id} event="quote_request" className="link text-sm md:text-base">{estimate}<span className="sr-only">: {row.label}</span></FormCta>
       )}
     </div>
   );
@@ -48,13 +46,13 @@ function Price({ provider, value, unit, row }: { provider: "artemis" | "kapoor";
 export function Pricing() {
   const hasSingle = Boolean(singleImplantMatrix[0].cells[0].price);
   const rows: Row[] = [
-    { label: "Dental implants: single implant with crown", id: "single-implant", price: indicative.single, kapoor: kapoorIndicative.single, note: `Starting figures: ${inr.implants[0].label} with ${inr.crowns[0].label} at ${site.providers.artemisName}; Osstem implant with screw-retained PFM crown at ${site.providers.kapoorShort}.`, extra: hasSingle },
+    { label: "Dental implants:\nsingle implant with crown", id: "single-implant", price: tablePrice.single, note: "A starting figure. The implant brand and crown material change the price.", extra: hasSingle },
     { label: "Multiple implants", id: "multiple-implants", price: null, note: "The number and type of implants and restorations covered are confirmed in your quotation." },
-    { label: "All-on-4", id: "all-on-4-6", price: indicative.allOn4, note: "Per arch." },
-    { label: "All-on-6", id: "all-on-4-6", price: allOn6, note: "Per arch." },
-    { label: "Full-mouth implants", id: "full-mouth", price: null, kapoor: kapoorIndicative.fullMouthImplants, note: "A range; what is included is confirmed in your quotation." },
-    { label: "Full-mouth rehabilitation", id: "full-mouth", price: indicative.fullMouth, kapoor: kapoorIndicative.fullMouth, note: "A range, depending on the treatment plan confirmed in your quotation." },
-    { label: "Veneers / cosmetic dentistry", id: "veneers", price: indicative.veneers, kapoor: kapoorIndicative.veneers, kapoorUnit: "per tooth", note: `${site.providers.artemisName}: for 6 veneers (canine to canine). ${site.providers.kapoorShort}: per tooth.` },
+    { label: "All-on-4", id: "all-on-4-6", price: tablePrice.allOn4, note: "Per arch." },
+    { label: "All-on-6", id: "all-on-4-6", price: tablePrice.allOn6, note: "Per arch." },
+    { label: "Full-mouth implants", id: "full-mouth", price: tablePrice.fullMouthImplants, note: "What is included is confirmed in your quotation." },
+    { label: "Full-mouth rehabilitation", id: "full-mouth", price: tablePrice.fullMouth, note: "Depends on the treatment plan confirmed in your quotation." },
+    { label: "Veneers / cosmetic dentistry", id: "veneers", price: tablePrice.veneers, note: "For 6 veneers (canine to canine)." },
   ];
   const notes = [
     "Whether consultation and imaging are included is confirmed in your quotation.",
@@ -78,21 +76,20 @@ export function Pricing() {
 
         <Reveal className="on-dark mt-6 flex flex-wrap items-center justify-between gap-x-10 gap-y-3 rounded-3xl bg-band px-6 py-5 text-white md:px-10">
           <p className="text-2xl font-extrabold tracking-tight md:text-3xl">AUD — Australian Dollars</p>
-          <p className="max-w-[48ch] text-sm text-teal-100">Indicative prices from both providers. Treatment plans differ, so compare what each figure includes.</p>
+          <p className="max-w-[48ch] text-sm text-teal-100">Indicative starting prices. Treatment plans differ, so compare what each figure includes.</p>
         </Reveal>
 
         <div role="table" aria-label="Indicative dental treatment prices in Australian dollars" className="mt-4 rounded-3xl border border-line bg-surface px-5 shadow-soft md:px-10">
           <div role="row" className={`sr-only md:not-sr-only md:border-b md:border-ink/20 md:py-4 ${cols}`}>
-            {["Treatment", site.providers.artemisName, site.providers.kapoorShort, "Pricing information"].map((h) => <span key={h} role="columnheader" className={small}>{h}</span>)}
+            {["Treatment", "Indicative price", "Pricing information"].map((h) => <span key={h} role="columnheader" className={small}>{h}</span>)}
           </div>
           <Stagger as="div">
             {rows.map((r) => (
               <StaggerItem as="div" key={r.label} className="border-b border-line last:border-b-0">
-                <div role="row" className={`-mx-3 rounded-xl px-3 py-6 transition-colors hover:bg-teal-50 ${cols}`}>
-                  <h3 role="rowheader" className="!text-lg md:!text-xl">{r.label}</h3>
-                  <Price provider="artemis" value={r.price} row={r} />
-                  <Price provider="kapoor" value={r.kapoor} unit={r.kapoorUnit} row={r} />
-                  <div role="cell" className="mt-2 text-sm text-muted md:mt-0">
+                <div role="row" className={`-mx-3 rounded-xl px-3 py-4 md:py-6 transition-colors hover:bg-teal-50 ${cols}`}>
+                  <h3 role="rowheader" className="whitespace-pre-line !text-[0.9375rem] !leading-snug md:!text-xl">{r.label}</h3>
+                  <Price row={r} />
+                  <div role="cell" className="col-span-2 text-sm font-medium leading-relaxed text-ink md:col-span-1 md:text-base">
                     <p>{r.note}</p>
                     {r.extra && <Options />}
                   </div>
@@ -104,7 +101,7 @@ export function Pricing() {
 
         {ratesReady && (
           <details className="group mt-4 rounded-3xl border border-line bg-surface px-5 py-2 md:px-10">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 font-bold">Full price list: {site.providers.kapoorName}<span aria-hidden className="text-2xl text-brand-teal transition-transform group-open:rotate-45">+</span></summary>
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 font-bold">Full price list<span aria-hidden className="text-2xl text-brand-teal transition-transform group-open:rotate-45">+</span></summary>
             <div className="gap-8 py-4 text-sm sm:columns-2 lg:columns-3">
               {kapoorPriceList.map((g) => (
                 <div key={g.group} className="mb-5 break-inside-avoid">

@@ -24,6 +24,9 @@ import anu from "../../public/images/kapoor/dr-anu-rathi.webp";
 import jitender from "../../public/images/kapoor/dr-jitender-khanna.webp";
 import renu from "../../public/images/kapoor/dr-renu-garg.webp";
 import kapoorTreatment from "../../public/images/kapoor/kapoor-treatment-in-progress.webp";
+import dentalInstruments from "../../public/images/travel/dental-instruments.webp";
+import doctorConsultation from "../../public/images/travel/doctor-consultation.webp";
+import dentalChair from "../../public/images/travel/dental-chair.webp";
 import artemisBuilding from "../../public/images/artemis/artemis-building.webp";
 
 import artemisLobby from "../../public/images/artemis/artemis-lobby.webp";
@@ -37,11 +40,17 @@ export const media = {
   kapoorOpenClinic: { src: kapoorOpenClinic, alt: "Open treatment area with dental chair and consultation desk at Kapoor's Safe Hands Dental" },
   kapoorChairs: { src: kapoorChairs, alt: "Two dental chairs separated by a glass screen at Kapoor's Safe Hands Dental" },
   kapoorSmileWall: { src: kapoorSmileWall, alt: "Wall with smile photographs and a patient welcome sign at Kapoor's Safe Hands Dental" },
-  artemisLobby: { src: artemisLobby, alt: "Reception lobby at Artemis Hospitals, Gurugram, NCR" },
+  artemisLobby: { src: artemisLobby, alt: "Reception lobby at Artemis Hospitals, Gurugram, Delhi NCR" },
   // Patient face blurred in the file itself.
   kapoorTreatment: { src: kapoorTreatment, alt: "Treatment in progress at Kapoor's Safe Hands Dental" },
-  artemisBuilding: { src: artemisBuilding, alt: "Artemis Hospitals building, Gurugram, NCR" },
-  artemisReception: { src: artemisReception, alt: "Reception desk at Artemis Hospitals, Gurugram, NCR" },
+  // Licensed stock photo (Magnific), not taken at either provider.
+  dentalInstruments: { src: dentalInstruments, alt: "Dental instruments and a teeth model on a treatment tray" },
+  // Licensed stock photo (Magnific), not staff or a patient of either provider.
+  doctorConsultation: { src: doctorConsultation, alt: "A doctor in conversation with a patient across a desk" },
+  // Licensed stock photo (Magnific), not either provider's clinic.
+  dentalChair: { src: dentalChair, alt: "Dental chair and screens in a treatment room" },
+  artemisBuilding: { src: artemisBuilding, alt: "Artemis Hospitals building, Gurugram, Delhi NCR" },
+  artemisReception: { src: artemisReception, alt: "Reception desk at Artemis Hospitals, Gurugram, Delhi NCR" },
   artemisTeamDesk: { src: artemisTeamDesk, alt: "Two clinicians in the dental department at Artemis Hospitals" },
   artemisTeamChair: { src: artemisTeamChair, alt: "Two clinicians beside a desk and dental chair at Artemis Hospitals" },
   artemisTwo: { src: artemisTwo, alt: "Two clinicians behind a dental chair at Artemis Hospitals" },

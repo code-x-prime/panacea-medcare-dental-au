@@ -46,7 +46,7 @@ export function WhyPanacea() {
                 <Image src={media.artemisTeamChair.src} alt={media.artemisTeamChair.alt} fill sizes="(min-width: 1024px) 680px, 100vw" placeholder="blur" className="object-cover" />
               </div>
             </ImageReveal>
-            <figcaption className="mt-2 text-xs font-semibold text-muted">Dental department, Artemis Hospitals, Gurugram, NCR</figcaption>
+            <figcaption className="mt-2 text-xs font-semibold text-muted">Dental department, Artemis Hospitals, Gurugram, Delhi NCR</figcaption>
           </figure>
 
           <Reveal className="on-dark self-start rounded-3xl rounded-br-[5rem] bg-band p-6 text-white md:p-7">
@@ -63,7 +63,7 @@ export function WhyPanacea() {
 
         <div className="mt-8 grid gap-x-12 gap-y-6 md:grid-cols-12">
           <Entry icon="hospital" n="02" title="Selected Dental Provider Options" className="md:col-span-7">
-            <p>Explore dental treatment options through our selected providers in Gurugram, NCR, India.</p>
+            <p>Explore dental treatment options through our selected providers in Gurugram, Delhi NCR, India.</p>
             <ul className="mt-4">
               {[[site.providers.artemisName, "#artemis"], ["Kapoor's Safe Hands Dental & Healthcare Centre", "#kapoor"]].map(([name, href]) => (
                 <li key={href} className="border-t border-line"><a href={href} className="link link-arrow flex min-h-12 items-center !text-ink md:text-[1.0625rem]">{name}</a></li>

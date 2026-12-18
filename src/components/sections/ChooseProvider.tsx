@@ -10,14 +10,14 @@ import { ImageReveal, LineDraw, Reveal } from "@/components/motion";
 
 const providers = [
   {
-    id: "artemis", n: "01", name: "Artemis Hospitals", location: "Sector 51, Gurugram, NCR, India", setting: "JCI Accredited Super Speciality Hospital",
+    id: "artemis", n: "01", name: "Artemis Hospitals", location: "Sector 51, Gurugram, Delhi NCR, India", setting: "JCI Accredited Super Speciality Hospital",
     text: "Explore dental treatment options within a multispecialty hospital environment.",
-    explore: "Explore Artemis", image: "artemisLobby" as MediaId, shape: "aspect-[16/10] rounded-t-[2rem] rounded-b-[6rem]", focus: "object-center",
+    explore: "Explore Artemis", image: "artemisTwo" as MediaId, shape: "aspect-[16/10] rounded-t-[2rem] rounded-b-[6rem]", focus: "object-[50%_30%]",
   },
   {
-    id: "kapoor", n: "02", name: "Kapoor's Safe Hands Dental & Healthcare Centre", location: "Sector 43, Gurugram, NCR, India", setting: "Dedicated dental clinic",
+    id: "kapoor", n: "02", name: "Kapoor's Safe Hands Dental & Healthcare Centre", location: "Sector 43, Gurugram, Delhi NCR, India", setting: "Dedicated dental clinic",
     text: "Explore a dedicated dental clinic offering a range of general, implant and cosmetic dentistry services.",
-    explore: "Explore Kapoor Dental", image: "kapoorSmileWall" as MediaId, shape: "aspect-[16/10] rounded-t-[6rem] rounded-b-[2rem]", focus: "object-[27%_50%]",
+    explore: "Explore Kapoor Dental", image: "kapoorTreatment" as MediaId, shape: "aspect-[16/10] rounded-t-[6rem] rounded-b-[2rem]", focus: "object-[50%_40%]",
   },
 ] as const;
 
@@ -74,9 +74,9 @@ export function ChooseProvider() {
         <Reveal className="grid gap-6 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-10">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-teal">OUR SELECTED DENTAL PROVIDERS</p>
-            <h2 id="providers-title" className="mt-4 !text-[clamp(1.625rem,1.6vw+1.1rem,2.375rem)] !font-extrabold !leading-[1.07] !tracking-[-0.04em]">Two Providers. <span className="text-brand-teal">Options Worth Exploring.</span></h2>
+            <h2 id="providers-title" className="mt-4 !text-[clamp(1.625rem,1.6vw+1.1rem,2.375rem)] !font-extrabold !leading-[1.07] !tracking-[-0.04em]">Two Providers. <span className="block text-brand-teal">Options Worth Exploring.</span></h2>
           </div>
-          <p className="max-w-[50ch] text-muted md:text-[1.0625rem] lg:pb-2">Explore two different dental care environments in Gurugram, NCR. Our team can help you understand the available options and request an individual assessment.</p>
+          <p className="max-w-[50ch] text-muted md:text-[1.0625rem] lg:pb-2">Explore two different dental care environments in Gurugram, Delhi NCR. Our team can help you understand the available options and request an individual assessment.</p>
         </Reveal>
 
         <div className="relative mt-8 grid grid-cols-[minmax(0,1fr)] gap-y-8 md:grid-cols-2 md:gap-x-16 lg:gap-x-24">

@@ -46,10 +46,10 @@ export function Facilities() {
         <Reveal className="mx-auto mb-8 max-w-3xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-teal">EXPLORE OUR PROVIDER FACILITIES</p>
           <h2 id="facilities-title" className="mt-4 !text-[clamp(1.625rem,1.6vw+1.1rem,2.375rem)] !font-extrabold !leading-[1.07] !tracking-[-0.04em]">A Closer Look at Our Dental Care Environments</h2>
-          <p className="mt-5 text-muted md:text-[1.0625rem]">Explore the facilities and surroundings of our selected dental providers in Gurugram, NCR, through genuine photographs.</p>
+          <p className="mt-5 text-muted md:text-[1.0625rem]">Explore the facilities and surroundings of our selected dental providers in Gurugram, Delhi NCR, through genuine photographs.</p>
         </Reveal>
 
-        <Heading n="01" name="Artemis Hospitals" location="Sector 51, Gurugram, NCR, India">
+        <Heading n="01" name="Artemis Hospitals" location="Sector 51, Gurugram, Delhi NCR, India">
           {artemisProfile.accreditation} The accreditation relates to the hospital; ask us for its current scope.
         </Heading>
         <FacilityTour label="Artemis Hospitals photos" shots={artemis} grid="grid grid-cols-2 items-start gap-4 md:grid-cols-12 md:gap-5" />
@@ -57,7 +57,7 @@ export function Facilities() {
 
       <div className="on-dark section rounded-t-[2.5rem] bg-band text-white md:rounded-t-[5rem]">
         <div className="wrap">
-          <Heading dark n="02" name="Kapoor's Safe Hands Dental & Healthcare Centre" location="Sector 43, Gurugram, NCR, India">
+          <Heading dark n="02" name="Kapoor's Safe Hands Dental & Healthcare Centre" location="Sector 43, Gurugram, Delhi NCR, India">
             Tell us about any access or patient support needs so they can be checked before you travel.
           </Heading>
           <FacilityTour label="Kapoor's Safe Hands Dental photos" shots={kapoor} grid="grid grid-cols-2 items-start gap-4 md:grid-cols-3 md:gap-5" />

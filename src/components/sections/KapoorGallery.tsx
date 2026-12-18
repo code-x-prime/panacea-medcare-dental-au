@@ -8,17 +8,17 @@ import { Stagger, StaggerItem } from "@/components/motion";
 
 const Lightbox = dynamic(() => import("@/components/ui/Lightbox"), { ssr: false });
 
-// The first four make the triptych; the viewer also holds the remaining views without close-up patients.
-const ids: MediaId[] = ["kapoorRooms", "kapoorReception", "kapoorDentalArea", "kapoorWaiting", "kapoorOperatory1", "kapoorOperatory2", "kapoorCorridor", "kapoorDesk", "kapoorCerts", "kapoorConsult"];
+// The first five are on the page; the viewer also holds the remaining views without close-up patients.
+const ids: MediaId[] = ["kapoorRooms", "kapoorDentalArea", "kapoorWaiting", "kapoorReception", "kapoorConsult", "kapoorOperatory1", "kapoorOperatory2", "kapoorCorridor", "kapoorDesk", "kapoorCerts"];
 
 /** Triptych gallery with the section's details between it and the two actions. */
 export function KapoorGallery({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState<number | null>(null);
 
-  const shot = (id: MediaId, caption: string, shape: string, sizes: string) => (
+  const shot = (id: MediaId, caption: string, shape: string, sizes: string, focus = "") => (
     <figure>
       <button type="button" onClick={() => setOpen(ids.indexOf(id))} className={`zoom relative block w-full cursor-pointer overflow-hidden border-4 border-surface bg-teal-100 shadow-soft ${shape}`}>
-        <Image src={media[id].src} alt={media[id].alt} fill sizes={sizes} placeholder="blur" className="object-cover" />
+        <Image src={media[id].src} alt={media[id].alt} fill sizes={sizes} placeholder="blur" className={`object-cover ${focus}`} />
         <span className="sr-only"> (view larger)</span>
       </button>
       <figcaption className="mt-2 text-center text-xs font-bold text-muted sm:text-sm">{caption}</figcaption>
@@ -32,12 +32,14 @@ export function KapoorGallery({ children }: { children: React.ReactNode }) {
           {shot("kapoorRooms", "Treatment room", "arch aspect-[3/4]", "(min-width: 768px) 40vw, 100vw")}
           <p className="relative z-10 mx-auto -mt-14 mb-6 w-fit max-w-[90%] rounded-full bg-band px-5 py-2 text-center text-xs font-bold uppercase tracking-[0.14em] text-white">Kapoor&apos;s Safe Hands Dental</p>
         </StaggerItem>
-        <StaggerItem as="div" className="order-2 md:order-1 md:mt-16">
-          {shot("kapoorReception", "Reception", "rounded-3xl aspect-[4/5]", "(min-width: 768px) 30vw, 50vw")}
+        {/* Two photos on each side of the arch, same shapes left and right. */}
+        <StaggerItem as="div" className="order-2 space-y-4 md:order-1 md:mt-10 md:space-y-6">
+          {shot("kapoorDentalArea", "Dental area", "rounded-3xl aspect-[4/5] md:aspect-square", "(min-width: 768px) 30vw, 50vw")}
+          {shot("kapoorWaiting", "Waiting area", "rounded-3xl aspect-[4/3]", "(min-width: 768px) 30vw, 50vw")}
         </StaggerItem>
         <StaggerItem as="div" className="order-3 space-y-4 md:mt-10 md:space-y-6">
-          {shot("kapoorDentalArea", "Dental area", "rounded-3xl aspect-[4/5] md:aspect-square", "(min-width: 768px) 30vw, 50vw")}
-          <div className="max-md:hidden">{shot("kapoorWaiting", "Waiting area", "rounded-3xl aspect-[4/3]", "30vw")}</div>
+          {shot("kapoorReception", "Reception", "rounded-3xl aspect-[4/5] md:aspect-square", "(min-width: 768px) 30vw, 50vw")}
+          {shot("kapoorConsult", "Dr Rashi Kapoor", "rounded-3xl aspect-[4/3]", "(min-width: 768px) 30vw, 50vw", "object-[50%_30%]")}
         </StaggerItem>
       </Stagger>
 

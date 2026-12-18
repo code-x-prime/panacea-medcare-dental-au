@@ -56,7 +56,7 @@ function Rows({ label, rows, big = false }: { label: string; rows: React.ReactNo
               </div>
               <div role="cell" className="px-4 py-2 sm:border-l sm:border-line md:py-3">
                 <span className={`${small} block text-brand-teal md:sr-only`}>India</span>
-                <div className={big ? "text-2xl font-extrabold tabular-nums tracking-tight md:text-3xl" : ""}>{india}</div>
+                <div className={big ? "w-fit rounded-xl bg-teal-50 px-3 py-1 text-lg font-extrabold tabular-nums tracking-tight text-brand-teal md:-ml-3 md:text-xl" : ""}>{india}</div>
               </div>
             </div>
           </StaggerItem>
@@ -86,7 +86,7 @@ export function Comparison() {
 
         <Reveal className="relative mt-8 grid overflow-hidden rounded-[2rem] md:grid-cols-2">
           <Country name="Australia" place="Local treatment">Use the written quote from your Australian dentist as your point of comparison.</Country>
-          <Country name="India" place="Gurugram, NCR" india>Indicative prices at {site.providers.artemisName}, shown in Australian Dollars (AUD).</Country>
+          <Country name="India" place="Gurugram, Delhi NCR" india>Indicative prices at {site.providers.artemisName}, shown in Australian Dollars (AUD).</Country>
           <span aria-hidden className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-surface bg-surface text-xl font-bold text-brand-teal shadow-soft">⇄</span>
         </Reveal>
 
