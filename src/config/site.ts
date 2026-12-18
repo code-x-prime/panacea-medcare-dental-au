@@ -10,6 +10,15 @@ export const site = {
     logoWidth: 600,
     logoHeight: 217,
   },
+  // Head office, as published on the client's main website.
+  company: {
+    website: "https://panaceamedcare.com/",
+    websiteLabel: "www.panaceamedcare.com",
+    address: ["Suite No. 402, Plot No. 996,", "Sector 38, Gurgaon – 122001", "Delhi NCR, India"],
+    phoneDisplay: "+91 99588 00961",
+    phoneHref: "tel:+919958800961",
+    whatsappHref: "https://wa.me/919958800961",
+  },
   coordinator: {
     name: "Stella",
     // TODO(client): the brief says "Dr. Stella" once. "Dr." is omitted because her title is non-clinical.

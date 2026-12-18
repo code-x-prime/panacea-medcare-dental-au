@@ -5,11 +5,12 @@ import { Logo } from "@/components/ui/Logo";
 import { CookieSettingsButton } from "./CookieConsent";
 
 const p = site.pagePath;
-const explore = [["About Panacea Medcare", `${p}#why-panacea`], ["Contact", `${p}#coordinator`], ["Provider information", `${p}#providers`]];
+const explore = [["About Panacea Medcare", site.company.website], ["Contact", `${p}#coordinator`], ["Provider information", `${p}#providers`]];
 const legal = [["Privacy Policy", "/privacy-policy"], ["Cookie Policy", "/cookie-policy"], ["Terms and Conditions", "/terms"], ["Medical Disclaimer", "/medical-disclaimer"]];
 
 export function Footer() {
   const c = site.coordinator;
+  const o = site.company;
   const a = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
   const head = "mb-2 text-xs font-bold uppercase tracking-[0.14em] text-brand-teal";
   const list = (items: string[][]) => items.map(([label, href]) => <li key={label}><Link href={href} className={a}>{label}</Link></li>);
@@ -24,16 +25,25 @@ export function Footer() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <a href={whatsappHref} target="_blank" rel="noopener" className="btn-secondary"><WhatsAppIcon /> WhatsApp {c.name}</a>
-            <a href={`mailto:${c.email}`} className="btn-secondary min-w-0 break-all">{c.email}</a>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-8 pt-6 lg:grid-cols-[2fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-8 pt-6 lg:grid-cols-[3fr_4fr_2fr_2fr]">
           <div className="col-span-2 lg:col-span-1">
             <Logo className="w-[220px]" sizes="220px" />
             <p className="mt-4 font-bold text-ink">{site.brand.name}</p>
             <p>{site.brand.tagline}</p>
             {/* TODO(client): company details (legal entity name, ABN / registration number). */}
           </div>
+          <address className="col-span-2 not-italic lg:col-span-1">
+            <p className={head}>Head Office</p>
+            <p className="text-ink">{o.address.map((line) => <span key={line} className="block">{line}</span>)}</p>
+            <ul className="mt-2">
+              <li><a href={o.phoneHref} className={a}>Mobile: {o.phoneDisplay}</a></li>
+              <li><a href={o.whatsappHref} target="_blank" rel="noopener" className={`${a} gap-2`}><WhatsAppIcon /> WhatsApp: {o.phoneDisplay}</a></li>
+              <li><a href={`mailto:${c.email}`} className={`${a} break-all`}>{c.email}</a></li>
+              <li><a href={o.website} target="_blank" rel="noopener" className={a}>{o.websiteLabel}</a></li>
+            </ul>
+          </address>
           <nav aria-label="Footer"><p className={head}>Explore</p><ul>{list(explore)}</ul></nav>
           <nav aria-label="Legal"><p className={head}>Legal</p><ul>{list(legal)}<li><CookieSettingsButton /></li></ul></nav>
         </div>
