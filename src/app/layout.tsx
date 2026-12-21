@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { site } from "@/config/site";
-import { Analytics } from "@/components/layout/Analytics";
+import { Analytics, GoogleTag } from "@/components/layout/Analytics";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { ScrollButton } from "@/components/layout/ScrollButton";
 import { Header } from "@/components/layout/Header";
@@ -21,6 +21,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-AU" className={body.variable} data-scroll-behavior="smooth">
+      <head>
+        <GoogleTag />
+      </head>
       <body>
         <a href="#main" className="sr-only z-50 rounded bg-surface p-3 font-bold focus:not-sr-only focus:fixed focus:left-2 focus:top-2">Skip to main content</a>
         <noscript><style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style></noscript>

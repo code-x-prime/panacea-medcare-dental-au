@@ -19,6 +19,8 @@ export const site = {
     phoneHref: "tel:+919958800961",
     whatsappHref: "https://wa.me/919958800961",
   },
+  // Google Ads tag ID. Public by nature; the env variable overrides it.
+  googleAdsId: process.env.NEXT_PUBLIC_GADS_ID || "AW-17906869077",
   coordinator: {
     name: "Stella",
     // TODO(client): the brief says "Dr. Stella" once. "Dr." is omitted because her title is non-clinical.

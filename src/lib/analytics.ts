@@ -6,7 +6,8 @@ declare global {
   interface Window { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void }
 }
 
-export function track(event: EventName, params: EventParams = {}) {
+export function track(event: EventName, { treatment: _health, ...params }: EventParams = {}) {
+  // The chosen treatment is health information, so it is dropped before anything reaches Google.
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, ...params });
   // When GTM is not used, send directly through gtag.
